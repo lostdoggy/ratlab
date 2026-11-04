@@ -1,0 +1,27 @@
+/* Shell-specific styling appended at build time. The lab's own CSS is untouched. */
+
+/* Notched phones: keep the page out from under the status bar and home indicator. */
+html[data-platform="ios"] body,
+html[data-platform="android"] body {
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(16px + env(safe-area-inset-left, 0px));
+  padding-right: calc(16px + env(safe-area-inset-right, 0px));
+}
+html[data-platform="ios"] .protobar { top: env(safe-area-inset-top, 0px); }
+
+/* Tap counting: no double-tap zoom, no long-press callout, no grey flash. */
+button, .tab, .choice, .cb, .tally, .btn, .mini {
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.tally, .btn, .runbtn, .recbtn { -webkit-user-select: none; user-select: none; }
+
+/* Desktop app: let the window chrome feel native. */
+html[data-platform="electron"] body { -webkit-user-select: none; user-select: none; }
+html[data-platform="electron"] input, html[data-platform="electron"] textarea,
+html[data-platform="electron"] .log, html[data-platform="electron"] table { -webkit-user-select: text; user-select: text; }
+
+/* Standalone PWA: no address bar, so give the sticky protocol a little more room. */
+@media (display-mode: standalone) { .protobar { top: 0; } }

@@ -1,0 +1,58 @@
+# Builds the Electron desktop app for macOS, Windows and Linux.
+# Unsigned by default. For signed/notarized macOS builds add:
+#   CSC_LINK, CSC_KEY_PASSWORD, APPLE_ID, APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID
+# For a signed Windows installer add CSC_LINK / CSC_KEY_PASSWORD on the windows job.
+name: conditioning-lab desktop
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+defaults:
+  run: { working-directory: conditioning-lab }
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            script: electron:mac
+          - os: windows-latest
+            script: electron:win
+          - os: ubuntu-latest
+            script: electron:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: conditioning-lab/package-lock.json }
+      - run: npm ci
+      - run: npm run icons
+      - run: npm run ${{ matrix.script }}
+        env:
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Launch test (Linux only)
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          npx --yes playwright@1 install --with-deps chromium
+          npx electron-builder --linux --dir
+          NODE_PATH=$(npm root -g) xvfb-run -a npm run check:electron
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conditioning-lab-${{ matrix.os }}
+          path: |
+            conditioning-lab/release/*.dmg
+            conditioning-lab/release/*.zip
+            conditioning-lab/release/*.exe
+            conditioning-lab/release/*.appx
+            conditioning-lab/release/*.AppImage
+            conditioning-lab/release/*.deb
+          if-no-files-found: error

@@ -1,0 +1,32 @@
+# Builds the iOS app on a macOS runner. Without signing secrets it produces an
+# unsigned archive, which proves the project compiles. Upload to App Store
+# Connect from Xcode (Product > Archive > Distribute) or add fastlane later.
+name: conditioning-lab ios
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+defaults:
+  run: { working-directory: conditioning-lab }
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: conditioning-lab/package-lock.json }
+      - run: npm ci
+      - run: npm run icons
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: Archive (unsigned)
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath $PWD/build/App.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO archive | tail -40
+      - uses: actions/upload-artifact@v4
+        with: { name: conditioning-lab-ios-archive, path: conditioning-lab/ios/App/build/App.xcarchive }

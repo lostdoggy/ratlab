@@ -1,0 +1,13 @@
+{
+  "name": "The Conditioning Lab",
+  "shortName": "Conditioning Lab",
+  "appId": "edu.uaa.conditioninglab",
+  "version": "1.0.0",
+  "description": "Six hands-on experiments in respondent conditioning for behavior analysis students. You run every trial and record the data yourself.",
+  "author": "Kristin Riall",
+  "themeColor": "#7c4dff",
+  "backgroundColor": "#e6edf6",
+  "homepage": "https://lostdoggy.github.io/ratlab/",
+  "privacyUrl": "https://lostdoggy.github.io/ratlab/privacy.html",
+  "supportEmail": "kristin.riall@gmail.com"
+}

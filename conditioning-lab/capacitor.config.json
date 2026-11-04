@@ -1,0 +1,24 @@
+{
+  "appId": "edu.uaa.conditioninglab",
+  "appName": "The Conditioning Lab",
+  "webDir": "www",
+  "backgroundColor": "#e6edf6",
+  "ios": {
+    "contentInset": "always",
+    "scheme": "The Conditioning Lab",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#e6edf6"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 600,
+      "backgroundColor": "#e6edf6",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    }
+  }
+}

@@ -1,0 +1,72 @@
+# electron-builder configuration. Run through the npm scripts:
+#   npm run electron:mac    -> dmg + zip for direct download / notarized distribution
+#   npm run electron:mas    -> .pkg for the Mac App Store
+#   npm run electron:win    -> NSIS installer + .appx for the Microsoft Store
+#   npm run electron:linux  -> AppImage + .deb
+appId: edu.uaa.conditioninglab
+productName: The Conditioning Lab
+copyright: Copyright © 2026 Kristin Riall
+directories:
+  output: release
+  buildResources: build
+files:
+  - electron/**
+  - www/**
+  - app.config.json
+  - package.json
+asar: true
+compression: maximum
+
+mac:
+  category: public.app-category.education
+  icon: build/icon.png
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  darkModeSupport: false
+  target:
+    - target: dmg
+      arch: [universal]
+    - target: zip
+      arch: [universal]
+  notarize: false   # set to true (and APPLE_ID / APPLE_APP_SPECIFIC_PASSWORD / APPLE_TEAM_ID) for direct distribution
+dmg:
+  sign: false
+mas:
+  category: public.app-category.education
+  entitlements: build/entitlements.mas.plist
+  entitlementsInherit: build/entitlements.mas.inherit.plist
+  provisioningProfile: build/embedded.provisionprofile   # download from developer.apple.com, not committed
+  hardenedRuntime: false
+  type: distribution
+  target:
+    - target: pkg
+      arch: [universal]
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+    - target: appx
+      arch: [x64, arm64]
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+appx:
+  # Fill these three from Partner Center > Product identity before a Store build
+  identityName: KristinRiall.TheConditioningLab
+  publisher: CN=00000000-0000-0000-0000-000000000000
+  publisherDisplayName: Kristin Riall
+  applicationId: TheConditioningLab
+  backgroundColor: '#7c4dff'
+  languages: [en-US]
+
+linux:
+  icon: build/icon.png
+  category: Education
+  maintainer: kristin.riall@gmail.com
+  synopsis: Respondent conditioning simulator for behavior analysis courses
+  target: [AppImage, deb]

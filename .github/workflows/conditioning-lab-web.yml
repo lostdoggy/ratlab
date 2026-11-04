@@ -1,0 +1,48 @@
+# Builds the web/PWA version of The Conditioning Lab, runs the browser smoke
+# test, and publishes www/ (plus the privacy policy) to GitHub Pages.
+# Enable Pages once: repo Settings > Pages > Source: GitHub Actions.
+name: conditioning-lab web
+
+on:
+  push:
+    branches: [main, conditioning-lab-app]
+    paths: ['conditioning-lab/**', '.github/workflows/conditioning-lab-web.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: { group: pages, cancel-in-progress: true }
+
+defaults:
+  run: { working-directory: conditioning-lab }
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: conditioning-lab/package-lock.json }
+      - run: npm ci
+      - run: npm run icons
+      - run: npm run build
+      - name: Browser smoke test
+        run: |
+          npx --yes playwright@1 install --with-deps chromium
+          NODE_PATH=$(npm root -g) npm run check
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: conditioning-lab/www }
+      - uses: actions/upload-artifact@v4
+        with: { name: conditioning-lab-web, path: conditioning-lab/www }
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: ${{ steps.deployment.outputs.page_url }} }
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

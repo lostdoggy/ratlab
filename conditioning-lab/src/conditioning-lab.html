@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Conditioning Lab: Respondent Conditioning</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--panel:#fff;--panel2:#f3f7fc;--line:#d8e1ec;--txt:#1b2733;--muted:#5c6b7a;
+    --accent:#2b7fff;--green:#1fa971;--amber:#d98600;--red:#e34a4a;--purple:#7c4dff;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 700px at 50% -10%,#fff,#e6edf6 70%);color:var(--txt);min-height:100vh;padding:16px;line-height:1.4;}
+  .wrap{max-width:1180px;margin:0 auto;}
+  .shell{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
+  .brand{font-size:20px;font-weight:700;display:flex;align-items:center;gap:9px;cursor:pointer;}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,#7c4dff,#2b7fff);}
+  .brand small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);}
+  .spacer{flex:1;}
+  .homeBtn{background:var(--panel);border:1px solid var(--line);color:var(--txt);padding:9px 14px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;}
+  .homeBtn:hover{border-color:var(--accent);}
+  .crumb{font-size:13px;color:var(--muted);}
+  .hero{text-align:center;padding:26px 10px 8px;}
+  .hero h1{font-size:30px;font-weight:800;}
+  .hero p{color:var(--muted);font-size:14.5px;max-width:640px;margin:10px auto 0;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px;}
+  @media(max-width:760px){.cards{grid-template-columns:1fr;}}
+  .choice{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(30,50,80,.06);transition:.15s;cursor:pointer;}
+  .choice:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(30,50,80,.12);}
+  .choice .badge{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;margin-bottom:14px;}
+  .choice.resp .badge{background:linear-gradient(135deg,#8b6bff,#7c4dff);}
+  .choice.op .badge{background:linear-gradient(135deg,#3b8bff,#2b7fff);}
+  .choice h2{font-size:20px;margin-bottom:4px;}
+  .choice .tag{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;}
+  .choice p{font-size:13px;color:var(--muted);line-height:1.5;}
+  .choice ul{margin:12px 0 0 16px;font-size:12.5px;color:var(--muted);}
+  .choice .go{margin-top:16px;display:inline-block;font-weight:700;font-size:13px;}
+  .choice.resp .go{color:var(--purple);} .choice.op .go{color:var(--accent);}
+  .homenote{text-align:center;color:var(--muted);font-size:12px;margin-top:22px;}
+  .module{display:none;}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .tab{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:600;transition:.15s;}
+  .tab:hover{border-color:var(--accent);color:var(--txt);}
+  .tab small{display:block;font-weight:500;font-size:10.5px;opacity:.85;margin-top:1px;}
+  #modResp .tab.active{background:linear-gradient(180deg,#8b6bff,#7c4dff);color:#fff;border-color:#7c4dff;}
+  .grid{display:grid;gap:16px;align-items:start;}
+  .grid{grid-template-columns:1.2fr 1fr;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr !important;}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 2px 10px rgba(30,50,80,.05);}
+  .card + .card{margin-top:16px;}
+  .card h3{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:7px;}
+  .infobar{display:flex;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+  .timer{background:var(--panel);border:1px solid var(--line);padding:7px 12px;border-radius:9px;font-size:13px;color:var(--muted);}
+  .timer b{color:var(--txt);}
+  .stagewrap{border-radius:12px;overflow:hidden;background:#dfe8f2;border:1px solid var(--line);}
+  canvas{display:block;width:100%;height:auto;}
+  canvas#scene{background:#eef4fb;border:1px solid var(--line);border-radius:12px;}
+  canvas#chart,canvas#cumrec{background:#fbfdff;border:1px solid var(--line);border-radius:10px;}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:9px;}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;}
+  .steps{display:flex;gap:5px;margin-bottom:10px;flex-wrap:wrap;}
+  .step{flex:1;min-width:78px;text-align:center;font-size:10.5px;font-weight:600;padding:6px 5px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);}
+  .step.on{background:#efe9ff;border-color:var(--purple);color:var(--purple);}
+  .step.done{background:#eaf7f0;border-color:#bfe6d3;color:var(--green);}
+  .chainbar{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--muted);flex-wrap:wrap;}
+  .chainbar .lk{padding:4px 9px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);}
+  .chainbar .lk.on{color:#fff;background:var(--green);border-color:var(--green);font-weight:700;}
+  .advance{width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);font-weight:700;font-size:13px;cursor:not-allowed;}
+  .advance.ready{background:linear-gradient(180deg,#2fcf8e,#1fa971);color:#fff;border-color:#1fa971;cursor:pointer;}
+  .advance.done{background:#eaf7f0;color:var(--green);border-color:#bfe6d3;}
+  .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px;}
+  .btn{border:none;border-radius:11px;padding:14px 12px;font-size:14px;font-weight:700;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;user-select:none;}
+  .btn small{font-weight:500;font-size:11px;opacity:.95;}
+  .btn:active{transform:translateY(1px) scale(.99);}
+  .btn-food{background:linear-gradient(180deg,#37d69a,#1fa971);}
+  .btn-click{background:linear-gradient(180deg,#4d97ff,#2b7fff);}
+  .btn-shock{background:linear-gradient(180deg,#ff6b6b,#e23e3e);}
+  .btn-light{background:linear-gradient(180deg,#ffcf5c,#e9a92f);color:#4a3600;}
+  .btn-light.on{background:linear-gradient(180deg,#fff0b0,#ffca4a);box-shadow:0 0 20px rgba(255,190,50,.55);}
+  .sessrow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;}
+  .mini{flex:1;min-width:90px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:9px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .mini:hover{border-color:var(--accent);}
+  .mini.on{background:#e9f2ff;border-color:var(--accent);color:var(--accent);}
+  .status{background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:9px;padding:10px 12px;font-size:13px;margin-bottom:12px;min-height:44px;display:flex;align-items:center;}
+  .status.evt,.status.done{border-left-color:var(--green);background:#eef9f3;}
+  .status.bad{border-left-color:var(--red);background:#fdeeee;}
+  #modResp .status{border-left-color:var(--purple);}
+  .bigcue{border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600;margin-bottom:10px;border:2px solid var(--line);background:var(--panel2);color:var(--muted);}
+  .bigcue.count{background:#f3ecff;border-color:var(--purple);color:#4b2ea8;}
+  .bigcue.watch{background:#eef4fb;border-color:#b9cbe0;color:#3d5a75;}
+  .bigcue.rec{background:#eef9f3;border-color:#8fd8b6;color:#12684a;}
+  .bigcue.alarm{background:#fdeeee;border-color:#f0a9a9;color:#9b2626;}
+  .tally{width:100%;padding:22px;border:none;border-radius:12px;font-size:16px;font-weight:800;color:#fff;
+    background:linear-gradient(180deg,#8b6bff,#7c4dff);cursor:pointer;box-shadow:0 6px 18px rgba(124,77,255,.3);}
+  .tally.red{background:linear-gradient(180deg,#ff7676,#e34a4a);box-shadow:0 6px 18px rgba(227,74,74,.3);}
+  /* The baseline period is no stimulus, so its button stays neutral and leaves
+     purple to mean CS and red to mean shock. */
+  .tally.slate{background:linear-gradient(180deg,#7c8b9b,#5c6b7a);box-shadow:0 6px 18px rgba(92,107,122,.3);}
+  .tally.amber{background:linear-gradient(180deg,#ffc247,#d98600);box-shadow:0 6px 18px rgba(217,134,0,.3);}
+  .tally:disabled{background:var(--panel2);color:#9aa7b4;box-shadow:none;cursor:not-allowed;border:1px solid var(--line);}
+  .tally b{display:block;font-size:40px;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums;}
+  .tally + .tally{margin-top:8px;}
+  .recbtn{width:100%;margin-top:10px;padding:15px;border:none;border-radius:11px;font-size:15px;font-weight:700;color:#fff;
+    background:linear-gradient(180deg,#2fcf8e,#1fa971);cursor:pointer;box-shadow:0 5px 14px rgba(31,169,113,.3);}
+  .choicebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
+  .cb{padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--txt);font-weight:600;font-size:13px;cursor:pointer;}
+  .cb:hover{border-color:var(--purple);}
+  .cb.sel{background:#efe9ff;border-color:var(--purple);color:var(--purple);}
+  .formulabox{background:#f8f6ff;border:1px solid #ddd2ff;border-radius:9px;padding:9px 11px;font-size:12px;color:#4b2ea8;margin-bottom:10px;}
+  .designbox{background:#f6f9fd;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:12px;color:var(--muted);margin-bottom:10px;}
+  .designbox b{color:var(--txt);}
+  .meter{margin-bottom:11px;}
+  .meter .lab{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;}
+  .meter .lab span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;}
+  .bar{height:9px;background:#e7edf4;border-radius:6px;overflow:hidden;border:1px solid var(--line);}
+  .bar > i{display:block;height:100%;width:0;border-radius:6px;transition:width .4s ease;}
+  .fill-green{background:linear-gradient(90deg,#1fa971,#37d69a);}
+  .fill-blue{background:linear-gradient(90deg,#2b7fff,#6bb0ff);}
+  .fill-amber{background:linear-gradient(90deg,#d98600,#ffcf5c);}
+  .fill-red{background:linear-gradient(90deg,#e23e3e,#ff7a7a);}
+  .fill-purple{background:linear-gradient(90deg,#7c4dff,#b98cff);}
+  .statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px;}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:9px;text-align:center;}
+  .stat b{display:block;font-size:19px;font-variant-numeric:tabular-nums;}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;}
+  .log{height:150px;overflow-y:auto;background:#fbfdff;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:11.5px;font-family:ui-monospace,Menlo,Consolas,monospace;}
+  .log div{padding:2px 4px;border-bottom:1px solid #eef2f7;color:var(--muted);}
+  .log .t{color:#9aa7b4;} .log .rf{color:var(--green);} .log .sk{color:var(--red);} .log .rs{color:var(--accent);} .log .li{color:var(--amber);}
+  .protocol{font-size:12.5px;color:var(--muted);line-height:1.5;}
+  .protocol b{color:var(--txt);}
+  .protocol ol{margin:6px 0 0 16px;} .protocol li{margin-bottom:3px;}
+  /* The protocol rides along at the top of the viewport so students can read the
+     steps while they are operating the controls further down the page. */
+  .protobar{position:sticky;top:0;z-index:30;margin-bottom:16px;box-shadow:0 5px 18px rgba(30,50,80,.11);}
+  .protobar h3{margin-bottom:8px;}
+  .protobar .protocol{max-height:140px;overflow-y:auto;padding-right:8px;}
+  .protobar.collapsed .protocol{display:none;}
+  .protobar.collapsed h3{margin-bottom:0;}
+  .protoggle{margin-left:auto;background:var(--panel2);border:1px solid var(--line);color:var(--muted);
+    padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600;cursor:pointer;
+    text-transform:none;letter-spacing:0;flex:none;}
+  .protoggle:hover{border-color:var(--accent);color:var(--txt);}
+  .protoggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .ctrl{margin-bottom:11px;}
+  .ctrl label{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:5px;}
+  .ctrl label b{color:var(--purple);font-variant-numeric:tabular-nums;}
+  input[type=range]{width:100%;accent-color:var(--purple);}
+  input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;color:var(--txt);}
+  select{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:13px;width:100%;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .runbtn{width:100%;padding:14px;border:none;border-radius:11px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(180deg,#8b6bff,#7c4dff);cursor:pointer;box-shadow:0 5px 14px rgba(124,77,255,.28);}
+  .runbtn.alt{background:linear-gradient(180deg,#4d97ff,#2b7fff);}
+  /* Armed state for the one action on this button that destroys data. */
+  .runbtn.danger{background:linear-gradient(180deg,#ff7676,#e34a4a);box-shadow:0 5px 14px rgba(227,74,74,.3);}
+  .runbtn:disabled{opacity:.4;cursor:not-allowed;}
+  .runbtn + .runbtn{margin-top:8px;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px;}
+  th,td{border:1px solid var(--line);padding:5px 7px;text-align:center;}
+  th{background:var(--panel2);color:var(--muted);font-weight:600;}
+  td.k{font-variant-numeric:tabular-nums;}
+  tr.live td{background:#f3ecff;font-weight:700;}
+  .vals{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .vals span{font-size:11px;padding:3px 7px;border-radius:6px;background:var(--panel2);border:1px solid var(--line);font-variant-numeric:tabular-nums;}
+  .export{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .export button{flex:1;min-width:110px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);padding:10px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .export button:hover{border-color:var(--green);}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:20px;border:1px solid var(--line);color:var(--muted);margin-left:auto;background:var(--panel2);}
+  .pill.on{color:#fff;border-color:var(--amber);background:var(--amber);}
+  .hint{font-size:11.5px;color:var(--muted);margin-top:6px;}
+  .modal{position:fixed;inset:0;background:rgba(20,35,55,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;}
+  .modal.show{display:flex;}
+  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:640px;width:100%;}
+  .modal textarea{width:100%;height:230px;background:#fbfdff;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:10px;font-family:ui-monospace,monospace;font-size:11px;}
+  .modal .x{float:right;cursor:pointer;color:var(--muted);font-size:20px;}
+  .dots{display:flex;gap:5px;align-items:center;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#dbe3ec;display:block;}
+  .dots i.done{background:var(--purple);} .dots i.cur{background:var(--purple);box-shadow:0 0 0 3px rgba(124,77,255,.2);}
+  .speciespick{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;}
+  .speciespick button{background:var(--panel2);border:2px solid var(--line);border-radius:12px;
+    padding:10px 10px 12px;cursor:pointer;text-align:center;font:inherit;color:var(--txt);transition:.15s;}
+  .speciespick button:hover{border-color:var(--purple);transform:translateY(-2px);}
+  .speciespick button.sel{border-color:var(--purple);background:#f3ecff;box-shadow:0 3px 12px rgba(124,77,255,.16);}
+  .speciespick button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .speciespick canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fbfdff;border:1px solid var(--line);}
+  .speciespick b{display:block;margin:8px 0 3px;font-size:14px;}
+  .speciespick span{display:block;font-size:11.5px;line-height:1.45;color:var(--muted);}
+  .speciespick .chk{font-size:11px;font-weight:700;color:var(--purple);margin-top:6px;height:13px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="shell">
+    <div class="brand" id="brandHome"><span class="dot"></span>
+      <div>The Conditioning Lab<small>respondent conditioning for behavior analysis</small></div></div>
+    <div class="spacer"></div>
+    <div class="crumb" id="crumb"></div>
+    <button class="homeBtn" id="homeBtn" style="display:none;">All experiments</button>
+  </div>
+
+  <section id="home">
+    <div class="hero"><h1>How a stimulus comes to elicit a response</h1>
+      <p>Six experiments in respondent conditioning, from Pavlovian acquisition through taste aversion, conditioned suppression, blocking, and preexposure. Nothing runs on its own. You run each trial and record the data yourself.</p></div>
+    <div class="cards" style="grid-template-columns:1fr;max-width:760px;margin-left:auto;margin-right:auto;">
+      <div class="choice resp" id="goResp"><div class="badge">EL</div><div class="tag">Respondent conditioning</div><h2>Elicit</h2>
+        <p>Behavior that is <b>elicited</b>. Nothing runs on its own. You advance every trial and every subject by hand.</p>
+        <ul><li>Exp 1: acquisition and extinction, recorded drop by drop</li><li>Exp 2: CS and US intensity, subject by subject</li><li>Exp 3: conditioned taste aversion and belongingness</li><li>Exp 4: conditioned emotional response, subject by subject</li><li>Exp 5: the blocking effect, two groups</li><li>Exp 6: CS preexposure, US preexposure, learned irrelevance</li></ul>
+        <span class="go">Open Elicit &#8594;</span></div>
+    </div>
+    <div class="card" style="margin-top:22px;">
+      <h3>Choose your subject species</h3>
+      <div class="protocol" style="margin-bottom:12px;">
+        <b>None of these animals are real.</b> They were invented for this course so that procedures
+        involving shock and induced illness are run on creatures that do not exist. Each one is about
+        the size of a laboratory rodent, and each <b>shows its fear somewhere different</b>, so you can
+        read a conditioned emotional response before you compute a single ratio. Pick one and it will
+        be your subject in every experiment. The behaviour, the learning model and the measurement
+        procedures are identical whichever you choose.
+      </div>
+      <div class="speciespick" id="speciesPick"></div>
+      <div class="hint" style="margin-top:10px;">Your choice is remembered on this computer, is used in
+        every experiment, and is recorded in every data export.</div>
+    </div>
+    <div class="homenote">All data export to CSV and JSON for APA-style lab reports.</div>
+  </section>
+
+  <!-- ============ ELICIT ============ -->
+  <section id="modResp" class="module">
+    <div class="tabs" id="tabs">
+      <div class="tab active" data-exp="acq">Acquisition &amp; Extinction<small>Exp 1 &middot; count the drops</small></div>
+      <div class="tab" data-exp="intensity">Investigating Pavlovian Conditioning<small>Exp 2 &middot; dog by dog</small></div>
+      <div class="tab" data-exp="cta">Conditioned Taste Aversion<small>Exp 3 &middot; sample tube readings</small></div>
+      <div class="tab" data-exp="cer">Conditioned Emotional Response<small>Exp 4 &middot; subject by subject</small></div>
+      <div class="tab" data-exp="blocking">The Blocking Effect<small>Exp 5 &middot; two groups of 10</small></div>
+      <div class="tab" data-exp="preexp">Preexposure &amp; Learned Irrelevance<small>Exp 6 &middot; two groups of 10</small></div>
+    </div>
+    <div class="card protobar" id="protoCard">
+      <h3>Protocol &middot; <span id="protoTitle"></span>
+        <button class="protoggle" id="protoToggle" aria-expanded="true">Hide</button></h3>
+      <div class="protocol" id="protoBody"></div>
+    </div>
+    <div class="infobar">
+      <div class="timer" id="tTrial">Trial <b>&mdash;</b></div>
+      <div class="timer" id="tSubj">Subject <b>&mdash;</b></div>
+      <div class="timer">Phase <b id="tPhase">ready</b></div>
+      <div class="timer" style="display:flex;gap:8px;align-items:center;">Progress <span class="dots" id="dots"></span></div>
+    </div>
+    <div class="card" style="margin-bottom:16px;"><h3>Run the session</h3><div id="runArea"></div></div>
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h3>Live trial <span class="pill" id="csPill">CS off</span></h3>
+          <canvas id="scene" width="560" height="340"></canvas>
+          <div class="legend" id="legend"></div>
+          <div class="hint" id="sceneHint"></div>
+        </div>
+        <div class="card">
+          <h3>Your job right now</h3>
+          <div class="steps" id="steps"></div>
+          <div id="cueArea"></div>
+          <div class="status" id="status">Choose your parameters, then start the session.</div>
+          <div id="taskArea"></div>
+        </div>
+      </div>
+      <div>
+        <div class="card"><h3>Parameters</h3><div id="controls"></div></div>
+        <div class="card"><h3>Data sheet</h3><canvas id="chart" width="600" height="300"></canvas><div id="tableWrap"></div>
+          <div class="export"><button id="eCsv">Export data (CSV)</button><button id="eJson">Export run (JSON)</button></div></div>
+      </div>
+    </div>
+    <div class="modal" id="modal"><div class="box"><span class="x" id="modalX">&times;</span>
+      <h3 style="margin-bottom:8px;" id="modalTitle">Export</h3><div class="hint" id="modalDl" style="margin-bottom:8px;"></div>
+      <textarea id="modalTxt" readonly></textarea>
+      <div class="export"><button id="modalCopy">Copy all to clipboard</button><button id="modalDown">Download the file again</button></div></div></div>
+  </section>
+
+</div>
+
+<script>
+/* =========================================================
+   TO USE A PHOTO OF CHARLEY:
+   Convert the image to a base64 data URI and paste it below.
+   ========================================================= */
+/* Experiments 1 and 2 now use the same invented species as the rest of the lab.
+   DOG_PHOTO is kept so a real photo can still be dropped in if wanted. */
+const DOG_PHOTO = "";
+
+/* =========================================================
+   THE SUBJECT SPECIES
+   None of these animals exist. They were invented for this course so that
+   procedures involving shock and induced illness are run on creatures that
+   are not real. Each one wears its arousal somewhere different, so students
+   can see fear before they compute a ratio, and each class can work with a
+   different species without any of the science changing.
+   ========================================================= */
+const SPECIES={
+ vexil:{name:'Vexil',plural:'vexils',code:'V',
+   coat1:'#dff7f2',coat2:'#39b8a6',line:'#1f7d70',limb:'#2f9c8c',paw:'#bdeee4',
+   glow:'56,224,201',ear:'fan',mark:'crest',tail:'bulb',
+   tell:'Three crest fins along the spine glow when calm and go dark and flat with fear.'},
+ quillow:{name:'Quillow',plural:'quillows',code:'Q',
+   coat1:'#fdecc4',coat2:'#d99a2b',line:'#8a5a12',limb:'#c07f22',paw:'#f6d896',
+   glow:'255,176,38',ear:'round',mark:'quills',tail:'tuft',
+   tell:'A row of quills lies flat when calm and stands straight up with fear.'},
+ mirren:{name:'Mirren',plural:'mirrens',code:'M',
+   coat1:'#dbeafe',coat2:'#3f7fd1',line:'#1f4f92',limb:'#3568b0',paw:'#b7d4f5',
+   glow:'56,150,255',ear:'tall',mark:'stripe',tail:'long',
+   tell:'A luminous stripe runs along the flank. It shines when calm and fades with fear.'},
+ fennow:{name:'Fennow',plural:'fennows',code:'F',
+   coat1:'#fde3d8',coat2:'#e2673f',line:'#9c3a1e',limb:'#cf5836',paw:'#f7c4ac',
+   glow:'255,120,66',ear:'wide',mark:'ears',tail:'curl',
+   tell:'Oversized ears stand upright when calm and clamp flat to the skull with fear.'},
+ thrum:{name:'Thrum',plural:'thrums',code:'T',
+   coat1:'#dcf5e0',coat2:'#2f9e63',line:'#166b3d',limb:'#268a54',paw:'#b7e8c4',
+   glow:'52,222,140',ear:'tuft',mark:'pouch',tail:'tuft',
+   tell:'A throat pouch pulses with light when calm and goes still and dark with fear.'},
+ rat:{name:'Meatball',plural:'rats',code:'R',
+   coat1:'#fdfbf7',coat2:'#e3ddd0',line:'#a89f8e',limb:'#e8b0b4',paw:'#f6e2e4',
+   glow:'224,150,150',ear:'plain',mark:'none',tail:'long',
+   tell:'The classic lab rat. No fantastical tell here: watch its posture and its freeze instead.'}};
+const SPECIES_KEYS=Object.keys(SPECIES);
+let SUBJ='vexil';
+function spec(){return SPECIES[SUBJ]||SPECIES.vexil;}
+function setSubj(k){if(!SPECIES[k])return;SUBJ=k;
+  try{localStorage.setItem('condlab_species',k);}catch(e){}
+  document.querySelectorAll('[data-species]').forEach(function(el){
+    el.classList.toggle('sel',el.dataset.species===k);});
+  (window.__subjHooks||[]).forEach(function(f){try{f();}catch(e){}});}
+try{const st=localStorage.getItem('condlab_species');if(st&&SPECIES[st])SUBJ=st;}catch(e){}
+
+/* ---- the animal itself; caller sets up translate/scale/facing ---- */
+function creatureEar(c,sp,calm){
+  c.fillStyle=sp.coat1;c.strokeStyle=sp.line;c.lineWidth=1.2;
+  if(sp.ear==='fan'){
+    c.beginPath();c.moveTo(6,0);c.quadraticCurveTo(17,-20,2,-23);c.quadraticCurveTo(-5,-14,-2,-2);c.closePath();c.fill();c.stroke();
+    c.strokeStyle='rgba(0,0,0,.10)';c.lineWidth=.8;c.beginPath();c.moveTo(3,-3);c.lineTo(6,-18);c.stroke();}
+  else if(sp.ear==='round'){c.beginPath();c.arc(2,-12,8.5,0,7);c.fill();c.stroke();
+    c.fillStyle='rgba(0,0,0,.07)';c.beginPath();c.arc(2,-12,4.5,0,7);c.fill();}
+  else if(sp.ear==='tall'){
+    c.beginPath();c.ellipse(5,-16,4.6,13,.14,0,7);c.fill();c.stroke();
+    c.beginPath();c.ellipse(-3,-15,4.2,12,-.06,0,7);c.fill();c.stroke();}
+  else if(sp.ear==='plain'){
+    /* Meatball's ear: a plain rounded rat ear, no fantastical flourish */
+    c.beginPath();c.ellipse(3,-13,8,9,0,0,7);c.fill();c.stroke();
+    c.fillStyle='rgba(0,0,0,.06)';c.beginPath();c.ellipse(3,-13,4.2,5,0,0,7);c.fill();}
+  else if(sp.ear==='wide'){
+    /* the fennow's tell: ears clamp down as fear rises */
+    const drop=(1-calm)*1.05;
+    c.save();c.translate(4,-3);c.rotate(drop);
+    c.beginPath();c.ellipse(0,-16,8,18,0,0,7);c.fill();c.stroke();
+    c.fillStyle='rgba(0,0,0,.07)';c.beginPath();c.ellipse(0,-15,4.4,12,0,0,7);c.fill();c.restore();
+    c.fillStyle=sp.coat1;c.save();c.translate(-6,-3);c.rotate(drop*1.2);
+    c.beginPath();c.ellipse(0,-14,7,16,0,0,7);c.fill();c.stroke();c.restore();}
+  else{c.beginPath();c.arc(2,-11,6.5,0,7);c.fill();c.stroke();
+    c.strokeStyle=sp.limb;c.lineWidth=2;c.lineCap='round';
+    for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(2,-14);c.lineTo(2+i*4.5,-23);c.stroke();}}}
+function creatureMark(c,sp,cr,calm){
+  const G=sp.glow;
+  if(sp.mark==='crest'){
+    [[20,15],[8,18],[-3,13]].forEach(function(fn){const fx=fn[0],fh=fn[1],cy=-19+cr;
+      if(calm>.28){const rg=c.createRadialGradient(fx,cy-fh*.5,1,fx,cy-fh*.5,17);
+        rg.addColorStop(0,'rgba('+G+','+(.34*calm).toFixed(3)+')');rg.addColorStop(1,'rgba('+G+',0)');
+        c.fillStyle=rg;c.beginPath();c.arc(fx,cy-fh*.5,17,0,7);c.fill();}
+      const h=fh*(.42+.58*calm);
+      c.beginPath();c.moveTo(fx-7,cy);c.quadraticCurveTo(fx-2,cy-h,fx+4,cy-h*.5);
+      c.quadraticCurveTo(fx+6,cy-h*.15,fx+7,cy);c.closePath();
+      c.fillStyle='rgba('+G+','+(.26+.55*calm).toFixed(3)+')';c.fill();
+      c.strokeStyle='rgba(64,186,172,'+(.45+.45*calm).toFixed(3)+')';c.lineWidth=1.1;c.stroke();});}
+  else if(sp.mark==='quills'){
+    /* the quillow's tell: piloerection, so quills RISE with fear */
+    const h=3.5+15*(1-calm),lean=3.5*calm;
+    c.strokeStyle=sp.line;c.lineCap='round';
+    for(let i=0;i<7;i++){const qx=23-i*6.4,cy=-19+cr+Math.abs(i-3)*.7;
+      c.lineWidth=1.7;c.beginPath();c.moveTo(qx,cy);c.lineTo(qx+lean+1,cy-h);c.stroke();}}
+  else if(sp.mark==='stripe'){
+    /* the mirren's tell: the flank stripe fades out with fear */
+    const a=.12+.78*calm;
+    const sg=c.createLinearGradient(-14,0,30,0);
+    sg.addColorStop(0,'rgba('+G+',0)');
+    sg.addColorStop(.45,'rgba('+G+','+a.toFixed(3)+')');
+    sg.addColorStop(1,'rgba('+G+',0)');
+    c.strokeStyle=sg;c.lineWidth=5;c.lineCap='round';
+    c.beginPath();c.moveTo(-11,-7+cr);c.quadraticCurveTo(9,-3+cr,28,-8+cr);c.stroke();}}
+function drawCreature(c,sp,o){
+  o=o||{};
+  const rear=o.rear||0,cr=o.hunched?5:0,
+        calm=o.calm===undefined?1:(o.calm<0?0:o.calm>1?1:o.calm),G=sp.glow;
+  c.globalAlpha=.16;c.fillStyle='#3a4a5a';c.beginPath();c.ellipse(2,8,40,8,0,0,7);c.fill();c.globalAlpha=1;
+  if(o.tremble)c.translate((Math.random()-.5)*2.6*o.tremble,(Math.random()-.5)*1.8*o.tremble);
+  if(o.legs!==undefined){c.strokeStyle=sp.limb;c.lineWidth=3.4;c.lineCap='round';
+    const sw=Math.sin(o.legs)*5;
+    c.beginPath();c.moveTo(-6,0);c.lineTo(-10+sw,10);c.stroke();
+    c.beginPath();c.moveTo(18,0);c.lineTo(16-sw,10);c.stroke();}
+  c.save();c.translate(24,4);c.rotate(-rear*.62);c.translate(-24,-4);
+  c.strokeStyle=sp.limb;c.lineCap='round';
+  if(sp.tail==='bulb'){c.lineWidth=4;
+    c.beginPath();c.moveTo(32,-14+cr);c.quadraticCurveTo(64,-11,58,8);c.stroke();
+    const tg=c.createRadialGradient(58,9,1,58,9,11);
+    tg.addColorStop(0,'rgba('+G+','+(.45+.45*calm).toFixed(3)+')');tg.addColorStop(1,'rgba('+G+',0)');
+    c.fillStyle=tg;c.beginPath();c.arc(58,9,11,0,7);c.fill();
+    c.fillStyle='rgb('+G+')';c.beginPath();c.arc(58,9,3.3,0,7);c.fill();}
+  else if(sp.tail==='tuft'){c.lineWidth=5;
+    c.beginPath();c.moveTo(32,-14+cr);c.quadraticCurveTo(52,-15,55,-3);c.stroke();
+    c.fillStyle=sp.coat2;c.strokeStyle=sp.line;c.lineWidth=1.2;
+    c.beginPath();c.ellipse(57,4,9,11,-.3,0,7);c.fill();c.stroke();}
+  else if(sp.tail==='long'){c.lineWidth=3.2;
+    c.beginPath();c.moveTo(32,-14+cr);c.quadraticCurveTo(67,-13,66,11);c.stroke();}
+  else{c.lineWidth=4.2;
+    c.beginPath();c.moveTo(32,-14+cr);c.quadraticCurveTo(60,-19,55,-3);c.quadraticCurveTo(52,7,43,4);c.stroke();}
+  const bg=c.createLinearGradient(0,-30,0,6);bg.addColorStop(0,sp.coat1);bg.addColorStop(1,sp.coat2);
+  c.fillStyle=bg;c.strokeStyle=sp.line;c.lineWidth=1.5;
+  c.beginPath();c.ellipse(8,-12+cr,27,15+(o.hunched?3:0),.12,0,7);c.fill();c.stroke();
+  c.beginPath();c.ellipse(23,-10+cr,13,13,0,0,7);c.fill();c.stroke();
+  creatureMark(c,sp,cr,calm);
+  c.save();c.translate(-16,-16+cr);c.rotate((o.headDown||0)*.02);
+  creatureEar(c,sp,calm);
+  const hg=c.createLinearGradient(0,-12,0,12);hg.addColorStop(0,sp.coat1);hg.addColorStop(1,sp.coat2);
+  c.fillStyle=hg;c.strokeStyle=sp.line;c.lineWidth=1.3;
+  c.beginPath();c.ellipse(-13,3,18,14,-.06,0,7);c.fill();c.stroke();
+  c.beginPath();c.ellipse(-30,7,9,7.5,0,0,7);c.fill();c.stroke();
+  if(sp.mark==='pouch'){
+    /* the thrum's tell: the throat pouch pulses while calm, stills with fear */
+    const pulse=.6+.4*Math.abs(Math.sin((o.t||0)*2.6)),a=(.12+.62*calm)*pulse;
+    const pg=c.createRadialGradient(-25,14,1,-25,14,13);
+    pg.addColorStop(0,'rgba('+G+','+(a*.75).toFixed(3)+')');pg.addColorStop(1,'rgba('+G+',0)');
+    c.fillStyle=pg;c.beginPath();c.arc(-25,14,13,0,7);c.fill();
+    c.fillStyle='rgba('+G+','+a.toFixed(3)+')';c.strokeStyle=sp.line;c.lineWidth=1;
+    c.beginPath();c.ellipse(-25,13,10,6.4+2*(calm*pulse),.08,0,7);c.fill();c.stroke();}
+  c.fillStyle='#17121f';c.beginPath();c.arc(-19,1,5.2,0,7);c.fill();
+  c.strokeStyle='rgba('+G+','+(.45+.55*calm).toFixed(3)+')';c.lineWidth=1.7;
+  c.beginPath();c.arc(-19,1,5.2,0,7);c.stroke();
+  c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(-20.6,-.8,1.6,0,7);c.fill();
+  c.strokeStyle=sp.line;c.lineWidth=1.1;
+  c.beginPath();c.moveTo(-35,5);c.lineTo(-37.5,6.8);c.stroke();
+  c.beginPath();c.moveTo(-35,8.6);c.lineTo(-37.5,10.4);c.stroke();
+  c.strokeStyle='rgba(150,140,160,.5)';c.lineWidth=1.2;
+  for(let i=-1;i<=1;i++){c.beginPath();c.moveTo(-36,7);c.quadraticCurveTo(-46,7+i*5,-52,6+i*8);c.stroke();}
+  c.restore();
+  if(rear>.15){c.fillStyle=sp.paw;c.strokeStyle=sp.line;c.lineWidth=1;
+    c.beginPath();c.ellipse(-26,-6-rear*4,5,3.4,-.5,0,7);c.fill();c.stroke();
+    c.beginPath();c.ellipse(-21,2-rear*3,5,3.4,-.4,0,7);c.fill();c.stroke();}
+  c.restore();}
+
+/* ---------- species picker ----------
+   Each tile animates its own creature between calm and frightened so the
+   student can see the tell before committing to a species. */
+(function(){
+  const box=document.getElementById('speciesPick');if(!box)return;
+  const cvs={};
+  box.innerHTML=SPECIES_KEYS.map(function(k){const sp=SPECIES[k];
+    return '<button type="button" data-species="'+k+'" aria-pressed="'+(k===SUBJ)+'">'+
+      '<canvas id="sp_'+k+'" width="300" height="150"></canvas>'+
+      '<b>'+sp.name+'</b><span>'+sp.tell+'</span>'+
+      '<div class="chk">'+(k===SUBJ?'&#10003; selected':'')+'</div></button>';}).join('');
+  SPECIES_KEYS.forEach(function(k){cvs[k]=document.getElementById('sp_'+k).getContext('2d');});
+  box.querySelectorAll('button').forEach(function(b){
+    b.onclick=function(){setSubj(b.dataset.species);
+      box.querySelectorAll('button').forEach(function(x){
+        x.setAttribute('aria-pressed',String(x.dataset.species===SUBJ));
+        x.querySelector('.chk').innerHTML=(x.dataset.species===SUBJ?'&#10003; selected':'');});};});
+  let t0=0;
+  function frame(ts){requestAnimationFrame(frame);
+    if(ts-t0<66)return;t0=ts;
+    const home=document.getElementById('home');
+    if(!home||home.style.display==='none')return;
+    const T=ts/1000,calm=.5+.5*Math.sin(T*.9);   /* sweep calm -> afraid -> calm */
+    SPECIES_KEYS.forEach(function(k){const c=cvs[k];if(!c)return;
+      c.clearRect(0,0,300,150);
+      c.save();c.translate(196,104);c.scale(1.28,1.28);
+      drawCreature(c,SPECIES[k],{calm:calm,hunched:calm<.35,t:T});
+      c.restore();
+      c.fillStyle='#9aa7b4';c.font='10px sans-serif';c.textAlign='left';
+      c.fillText(calm>.6?'calm':calm<.35?'frightened':'…',9,142);});}
+  requestAnimationFrame(frame);
+  setSubj(SUBJ);
+})();
+
+/* ---------- shell ---------- */
+(function(){
+  const home=document.getElementById('home'),resp=document.getElementById('modResp');
+  const homeBtn=document.getElementById('homeBtn'),crumb=document.getElementById('crumb');
+  function show(w){
+    home.style.display=w==='home'?'block':'none';
+    resp.style.display=w==='resp'?'block':'none';
+    homeBtn.style.display=w==='home'?'none':'block';
+    crumb.textContent=w==='resp'?'Elicit  /  respondent conditioning':'';
+    window.scrollTo(0,0);}
+  document.getElementById('goResp').onclick=()=>show('resp');
+  homeBtn.onclick=()=>show('home');
+  document.getElementById('brandHome').onclick=()=>show('home');
+  show('home');
+})();
+
+/* ================= ELICIT ================= */
+(function(){
+"use strict";
+const ROOT=document.getElementById('modResp'),$=id=>ROOT.querySelector('#'+id);
+const SN=()=>spec().name,sn=()=>spec().name.toLowerCase(),snp=()=>spec().plural,
+  SNP=()=>spec().plural.charAt(0).toUpperCase()+spec().plural.slice(1),
+  DOG_NAME=()=>spec().name+' 1';
+const clamp=(v,a,b)=>v<a?a:v>b?b:v,rnd=(a,b)=>a+Math.random()*(b-a);
+function gauss(m,s){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return m+s*Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+function mean(a){return a.length?a.reduce((x,y)=>x+y,0)/a.length:0;}
+/* Sample SD: sum of squared deviations divided by n - 1 (Bessel's correction),
+   so the value students see matches what Excel STDEV / SPSS / JASP report. */
+function sd(a){if(a.length<2)return 0;const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/(a.length-1));}
+/* =========================================================
+   THE LEARNING RULE
+   Every Elicit experiment updates associative strength with the
+   Rescorla-Wagner equation and nothing else:
+
+       dV = alpha * beta * (lambda - sumV)
+
+   alpha  salience of this CS (dB, saccharin concentration, belongingness,
+          temporal contiguity and individual differences are folded in here)
+   beta   learning-rate parameter of the US
+   lambda asymptote the US can support (its intensity)
+   sumV   summed strength of ALL cues present on the trial. Passing the
+          compound sum is what produces blocking and overshadowing; on a
+          single-cue trial sumV is just V.
+   ========================================================= */
+function rw(V,lambda,alpha,beta,sumV){
+  return V+alpha*beta*(lambda-(sumV===undefined?V:sumV));}
+const BETA=.55;
+const alphaFromDb=db=>.08+(clamp(db,50,90)-50)/40*.34;
+const lambdaFromG=g=>3.5*clamp(g,0,20);
+function tauFromInterval(s){s=clamp(s,0,25);
+  if(s<=1)return .35;
+  if(s<=10)return clamp(1-(s-2)*.03,.7,1);
+  return clamp(.68-(s-11)*.035,.12,.68);}
+function intervalType(s){return s<=1?'simultaneous':s<=10?'delay':'trace';}
+
+let dogImg=null,dogReady=false;
+if(DOG_PHOTO){dogImg=new Image();dogImg.onload=()=>{dogReady=true;};dogImg.src=DOG_PHOTO;}
+
+let AC=null,toneNode=null;
+function actx(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function snd(k){if(!E.sound)return;const a=actx();if(!a)return;const t=a.currentTime;
+  const mk=(ty,f,d,v)=>{const o=a.createOscillator(),g=a.createGain();o.type=ty;o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.02);};
+  if(k==='tick')mk('square',1300,.05,.16);
+  else if(k==='drop')mk('sine',760,.11,.13);
+  else if(k==='press')mk('square',380,.045,.14);
+  else if(k==='food'){const o=a.createOscillator(),g=a.createGain();o.type='triangle';
+    o.frequency.setValueAtTime(620,t);o.frequency.exponentialRampToValueAtTime(190,t+.1);
+    g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.16);}
+  else if(k==='shock'){const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=95;
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.linearRampToValueAtTime(.0001,t+.26);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.3);}}
+function csOnSound(kind){if(!E.sound||toneNode)return;const a=actx();if(!a)return;const o=a.createOscillator(),g=a.createGain();
+  if(kind==='buzz'){o.type='square';o.frequency.value=320;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.055,a.currentTime+.05);}
+  else{o.type='sine';o.frequency.value=740;g.gain.setValueAtTime(.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.09,a.currentTime+.05);}
+  o.connect(g);g.connect(a.destination);o.start();toneNode={o,g};}
+function csOffSound(){if(!toneNode)return;const a=actx();toneNode.g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+.07);toneNode.o.stop(a.currentTime+.1);toneNode=null;}
+
+/* The vexil in the fear chamber: works at the lever when it is not afraid, and
+   withdraws to the far wall and freezes while the CS is on. */
+const FR={x:300,tx:300,pose:'idle',rear:0,legs:0,tremble:0,pressT:-9,LEVER:288,CORNER:408};
+function fearPress(){FR.pressT=E.t;}
+/* Suppression and whether the lever is in the chamber, shared by the scene and
+   the behaviour tick so the drawing and the movement can never disagree. */
+function fearState(){
+  const B=E.blk,X=E.cerX,O=X&&X.obs,T=B&&B.test,PX=E.px,PT=PX&&PX.test;
+  let supp=0,hasLever=false;
+  if(E.exp==='cer'){hasLever=true;if(O&&!O.done)supp=(O.phase==='buzz'?O.supp:0);}
+  else if(E.exp==='blocking'){hasLever=!!T;
+    if(T&&!T.done)supp=(T.phase==='cs'?T.supp:0);
+    else if(B&&B.csTone)supp=clamp(B.Vt/.55,0,1);}
+  else if(E.exp==='preexp'){hasLever=!!PT;
+    if(PT&&!PT.done)supp=(PT.phase==='cs'?PT.supp:0);
+    else if(PX&&PX.csTone)supp=.35;}
+  return{supp,hasLever};}
+function fearRatTick(dt,supp,hasLever){
+  FR.tremble=Math.max(0,FR.tremble-dt*2.2);
+  if(E.flash.shock>.35)FR.tremble=1;
+  if(!hasLever){
+    /* no lever in the chamber yet: the vexil just sits, and startles at shock */
+    FR.tx=supp>.5||FR.tremble>.3?FR.CORNER:340;
+    FR.pose=FR.tremble>.3?'freeze':(Math.abs(FR.x-FR.tx)>6?'walk':'idle');}
+  else if(supp>.5){FR.tx=FR.CORNER;FR.pose=Math.abs(FR.x-FR.tx)>6?'walk':'freeze';}
+  else{FR.tx=FR.LEVER;
+    if(Math.abs(FR.x-FR.tx)<9)FR.pose=(E.t-FR.pressT<.42)?'press':(supp>.22?'hesitant':'atlever');
+    else FR.pose='walk';}
+  const spd=FR.pose==='freeze'?0:(supp>.22?46:70),d=FR.tx-FR.x;
+  if(Math.abs(d)>1){FR.x+=clamp(d,-spd*dt,spd*dt);FR.legs+=dt*9;}
+  FR.rear=FR.pose==='press'?Math.min(1,FR.rear+dt*7):Math.max(0,FR.rear-dt*4.5);
+}
+const E={exp:'acq',sound:true,dropPace:1.25,sess:null,trial:null,last:null,drops:[],
+  flash:{us:0,shock:0,press:0},t:0,mouth:0};
+const P={acq:{csDb:75,usG:10,interval:5,acq:20,ext:20,subj:5},
+  intensity:{iv:'us',subj:10,aC:50,bC:80,aU:5,bU:15,aT:3,bT:13},
+  cer:{iv:'pairings',aP:2,bP:8,aS:.5,bS:1.5,subj:10,formula:'B/(A+B) Annau & Kamin'},
+  blocking:{q:'p1trials',expVal:4,subj:10,formula:'B/(A+B) Annau & Kamin'},
+  cta:{design:1,conc:1.0,dose:80,mA:.8,buzz:75,i1:5,i2:30,i3:120,ivm:1,subj:8},
+  preexp:{effect:'cs',p1:20,p2:3,s1:1.5,s2:1.5,subj:10,formula:'B/(A+B) Annau & Kamin'}};
+const KAMIN={p1:16,p2:8,s1:1.0,s2:1.0};
+/* Loy & Hall (2002): inverted 50-ml centrifuge tubes, consumption measured by
+   weighing to the nearest 0.5 ml. Students read this tube to the same precision. */
+const TUBE_START=15.0,TUBE_STEP=0.5;
+
+function buildPROTO(){return{
+ acq:{t:'Acquisition and Extinction',b:'<b>What happens.</b> The metronome (CS) sounds and food (US) arrives after the interval you set. '+DOG_NAME()+' salivates, and drops fall one at a time.<ol><li>You observe <b>'+DOG_NAME()+'</b>, Subject 1. Trials run only when you press the button.</li><li>Every fifth trial is a <b>measurement trial</b>. Count each drop, then record your count.</li><li>Trials in between are observation only.</li><li>After the acquisition trials the CS is presented alone and the CR extinguishes.</li></ol>'},
+ intensity:{t:'Investigating Pavlovian Conditioning',b:'<b>What happens.</b> A two-group between-subjects design, 10 '+snp()+' per group, conditioned for 20 trials each.<ol><li><b>Design.</b> Choose the independent variable and a value for each group.</li><li><b>Predict.</b> Commit to a hypothesis before collecting data.</li><li><b>Run.</b> You advance <b>one '+sn()+' at a time</b> and watch its final acquisition trial. The drops on that trial are the dependent variable.</li><li><b>Compare.</b> Export the per-subject values for your <i>t</i> test and table.</li></ol>'},
+ cer:{t:'The Conditioned Emotional Response',b:'<b>What happens.</b> Two groups of '+snp()+', all trained on a VI 60 s schedule, receive tone-shock pairings that differ on your independent variable, then are tested with a silent period and a buzzer period.<ol><li><b>Design.</b> Choose the independent variable, a value per group, and the ratio formula.</li><li><b>Observe.</b> You watch '+SN()+' 1 of Group A and <b>count lever presses yourself</b> in each period.</li><li><b>Compute.</b> Enter your suppression ratio and check it.</li><li><b>Run.</b> Advance the remaining Group A '+snp()+' one at a time, then <b>observe and count '+SN()+' 1 of Group B</b> the same way before running the rest of Group B.</li></ol>'},
+ cta:{t:'Conditioned Taste Aversion',b:'<b>What happens.</b> Each '+sn()+' gets <b>three</b> conditioning trials and then one test. On a conditioning trial the '+sn()+' drinks while the CS is present (a sweet saccharin taste, or a buzzer built into the dispenser), and the US follows after the CS-US interval you set. The US is either an injection of <b>lithium chloride</b>, which elicits the unconditioned response of illness, or an <b>electric shock</b>. On the test the CS is presented with <b>no US</b> for <b>10 minutes of free access</b>, and consumption in millilitres is the dependent variable.<ol><li><b>Get your assignment.</b> Press <b>Assign at random</b>, or pick one of the three designs yourself.</li><li><b>Design.</b> Set the concentration, dose or intensity, and the CS-US interval for each group.</li><li><b>Predict.</b> Commit to a hypothesis before you collect data.</li><li><b>Run '+SN()+' 1</b> of a group and watch all three conditioning trials plus the test.</li><li><b>Read the drinking tube yourself for at least 20% of each group.</b> The apparatus flags which '+snp()+' are sampled for a hand reading as you go; for the rest it logs the level automatically, the way a lab spot-checks a fraction of its measurements rather than re-reading every case by hand.</li></ol><div class="hint">Only three trials are given, so use a strong US. Only taste and lithium chloride learning survives a long CS-US interval.</div><div class="hint" style="margin-top:6px;"><b>Where the procedure comes from.</b> The apparatus and measurement follow Loy and Hall (2002): fluid is presented in an inverted centrifuge tube and consumption is measured to the nearest <b>0.5 ml</b>, which is the precision you read. Their tests were 10 min of free access and their groups were n = 8, which is the default here. A '+sn()+' with no aversion drinks about 10 to 12 ml in that time, matching their reported means of 10.1 to 11.6 ml. The <i>pattern</i> of results, which CS goes with which US and how the aversion survives a long delay, follows Garcia and Koelling (1966) and the taste-aversion delay-gradient literature. The individual millilitre scores are simulated from the Rescorla-Wagner model, not resampled from any published data set.</div><div class="hint" style="margin-top:6px;"><b>Lab report, 25 points.</b> APA title page (2) &middot; APA abstract (8) &middot; Results and Discussion with <b>two</b> <i>t</i> tests (8) &middot; one APA table or figure (7). Your data will support more than two <i>t</i> tests; choose the two that matter most.</div>'},
+ blocking:{t:'The Blocking Effect',b:'<b>What happens.</b> Two groups of '+snp()+', already lever pressing on VI 60 s. The <b>standard group</b> receives Kamin\'s exact procedure: 16 tone-shock trials in Phase 1, 8 compound trials in Phase 2, then a test of each element alone. The <b>experimental group</b> is identical except for the one variable you manipulate.<ol><li><b>Design.</b> Choose your empirical question and the value for the experimental group.</li><li><b>Condition Vexil 1</b> through Phase 1, predict, then Phase 2.</li><li><b>Test Vexil 1</b> on tone and on light, counting presses yourself in each period.</li><li><b>Run</b> the remaining vexils one at a time in both groups.</li></ol><div class="hint">Two suppression ratios per vexil support the two <i>t</i> tests: tone versus tone and light versus light.</div>'},
+ preexp:{t:'CS Preexposure, US Preexposure, and Learned Irrelevance',b:'<b>What happens.</b> The same fear-conditioning chamber as Experiment 5, with the tone as the only CS. Two groups of '+snp()+' go through two phases. In <b>Phase 1</b> the control group gets nothing at all, while the experimental group gets whichever effect you are demonstrating. In <b>Phase 2</b> both groups get identical tone-shock pairings. Both are then tested for conditioned suppression to the tone.<ol><li><b>Design.</b> Choose the effect, then set the trials and shock intensity for each phase.</li><li><b>Condition '+SN()+' 1</b> of the experimental group through Phase 1, predict, then Phase 2.</li><li><b>Test '+SN()+' 1</b> with the tone, counting presses yourself, and compute its suppression ratio.</li><li><b>Run the control '+SN()+' 1</b> the same way. It gets no Phase 1.</li><li><b>Run</b> the remaining '+snp()+' one at a time in both groups.</li></ol><div class="hint">Use many Phase 1 trials and few Phase 2 trials. These effects slow learning down; they do not prevent it, so too many Phase 2 trials will erase the group difference.</div><div class="hint" style="margin-top:6px;"><b>Lab report, 20 points.</b> APA title page (2) &middot; past-tense abstract (8) &middot; Results and Discussion with a <i>t</i> test (8) &middot; one APA table or figure (2).</div><div class="hint" style="margin-top:6px;"><b>About the model.</b> <b>US preexposure</b> falls straight out of Rescorla-Wagner: the Phase 1 shocks condition the <i>context</i>, and in Phase 2 that context competes with the tone for the available associative strength. <b>CS preexposure</b> and <b>learned irrelevance</b> do not. Rescorla-Wagner holds CS salience constant, so it cannot make a merely familiar tone learn more slowly, which is one of the best known limitations of the model. Those two conditions additionally reduce the associability of the preexposed tone, the standard attentional correction from Mackintosh and Pearce-Hall.</div>'}};}
+let PROTO=buildPROTO();
+window.__subjHooks=(window.__subjHooks||[]);
+window.__subjHooks.push(function(){PROTO=buildPROTO();if(E&&E.exp)setExp(E.exp);});
+
+const STEPS={acq:['Set up','Collect','Review'],
+  intensity:['Design','Predict','Group A','Group B','Compare'],
+  cta:['Assignment','Design','Predict',''+SN()+' 1','Run '+snp()+'','Compare'],
+  cer:['Design','Observe','Compute','Run '+snp()+'','Compare'],
+  blocking:['Design','Phase 1','Predict','Phase 2','Test tone','Test light','Run '+snp()+''],
+  preexp:['Design','Phase 1','Predict','Phase 2','Test exp '+sn()+'','Test control '+sn()+'','Run '+snp()+'']};
+/* Only show the stimuli an experiment actually uses. Charley is never shocked and
+   never given lithium chloride, so those never appear on Experiments 1 and 2. */
+const LEGEND={
+ acq:[['#7c4dff','CS: metronome'],['#1fa971','US: food'],['#6bb0ff','CR: drops of saliva']],
+ intensity:[['#7c4dff','CS: metronome'],['#1fa971','US: food'],['#6bb0ff','CR: drops of saliva']],
+ cer:[['#7c4dff','CS: buzzer'],['#e34a4a','US: shock'],['#2b7fff','CR: suppressed lever pressing']],
+ blocking:[['#7c4dff','CS1: tone'],['#ffca3a','CS2: light'],['#e34a4a','US: shock'],['#2b7fff','CR: suppressed lever pressing']],
+ preexp:[['#7c4dff','CS: tone (80 dB)'],['#e34a4a','US: shock'],['#2b7fff','CR: suppressed lever pressing']]};
+function legendItems(){
+  if(E.exp!=='cta')return LEGEND[E.exp]||[];
+  const G=ctaGroups(),L=[];
+  if(G.some(g=>g.cs==='sac'))L.push(['#e88ab5','CS: saccharin']);
+  if(G.some(g=>g.cs==='buzz'))L.push(['#bcd6ee','CS: buzzer']);
+  if(G.some(g=>g.us==='ill'))L.push(['#5fa86a','US: lithium chloride']);
+  if(G.some(g=>g.us==='shock'))L.push(['#e34a4a','US: shock']);
+  L.push(['#6bb0ff','DV: consumption in ml']);
+  return L;}
+function setLegend(){const el=$('legend');if(!el)return;
+  el.innerHTML=legendItems().map(x=>'<span><i style="background:'+x[0]+'"></i>'+x[1]+'</span>').join('');}
+function setSteps(i){const a=STEPS[E.exp]||[];$('steps').innerHTML=a.map((s,k)=>'<div class="step '+(k<i?'done':k===i?'on':'')+'">'+(k+1)+'. '+s+'</div>').join('');}
+function cue(kind,html){$('cueArea').innerHTML=html?'<div class="bigcue '+kind+'">'+html+'</div>':'';}
+function say(m,k){const el=$('status');el.innerHTML=m;el.className='status'+(k?' '+k:'');}
+function setPhase(p){$('tPhase').textContent=p;}
+function setDots(n,c){let h='';for(let i=0;i<n;i++)h+='<i class="'+(i<c?'done':i===c?'cur':'')+'"></i>';$('dots').innerHTML=h;}
+
+/* Suppression ratio, Annau and Kamin (1961). One formula throughout:
+     SR = B / (A + B)
+   B is responding during the CS, A is responding in the period just before it.
+   The two periods are the same length in every experiment here, so the response
+   counts stand in for rates directly. */
+function srCalc(A,B){return B/Math.max(1,A+B);}
+function srText(){return 'SR = B / (A + B) &nbsp;&middot;&nbsp; <b>B</b> = responding during the CS, '+
+  '<b>A</b> = responding in the equal-length period just before the CS.<br>'+
+  '<b>0.50</b> means no suppression, <b>0</b> means complete suppression. Lower values mean more fear. (Annau &amp; Kamin, 1961)';}
+
+/* ---------- controls ---------- */
+function sld(k,label,min,max,step,val,unit){const sp=parseFloat(step),
+  shown=sp>=1?val:sp<.1?(+val).toFixed(2):(+val).toFixed(1);
+  return '<div class="ctrl"><label>'+label+' <b><span id="v_'+k+'">'+shown+'</span>'+(unit||'')+'</b></label><input type="range" id="c_'+k+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"></div>';}
+function buildControls(){
+  const e=E.exp,s=P[e];let h='';
+  if(e==='acq'){h+=sld('csDb','CS intensity (metronome)',50,90,1,s.csDb,' dB');h+=sld('usG','US intensity (food)',1,20,1,s.usG,' g');
+    h+=sld('interval','CS-US interval',0,25,1,s.interval,' s');
+    h+='<div class="hint" id="ivType" style="margin-top:-6px;margin-bottom:10px;"></div>';
+    h+=sld('acq','Acquisition trials',5,40,5,s.acq,'');h+=sld('ext','Extinction trials',0,40,5,s.ext,'');h+=sld('subj','Subjects ('+snp()+')',1,10,1,s.subj,'');}
+  else if(e==='intensity'){h+='<div class="ctrl"><label>Independent variable</label><select id="c_iv">'+
+      '<option value="cs"'+(s.iv==='cs'?' selected':'')+'>CS intensity (dB)</option><option value="us"'+(s.iv==='us'?' selected':'')+'>US intensity (g)</option>'+
+      '<option value="temporal"'+(s.iv==='temporal'?' selected':'')+'>Temporal arrangement (s)</option></select></div>';
+    if(s.iv==='cs'){h+=sld('aC','Group A: CS intensity',50,90,1,s.aC,' dB');h+=sld('bC','Group B: CS intensity',50,90,1,s.bC,' dB');}
+    else if(s.iv==='us'){h+=sld('aU','Group A: US intensity',1,20,1,s.aU,' g');h+=sld('bU','Group B: US intensity',1,20,1,s.bU,' g');}
+    else{h+=sld('aT','Group A: CS-US interval',0,25,1,s.aT,' s');h+=sld('bT','Group B: CS-US interval',0,25,1,s.bT,' s');}
+    h+=sld('subj',SNP()+' per group',5,15,1,s.subj,'');}
+  else if(e==='cer'){
+    h+='<div class="ctrl"><label>Independent variable</label><select id="c_iv">'+
+      '<option value="pairings"'+(s.iv==='pairings'?' selected':'')+'>Number of tone-shock pairings</option>'+
+      '<option value="shock"'+(s.iv==='shock'?' selected':'')+'>Shock intensity (mA)</option></select></div>';
+    if(s.iv==='pairings'){h+=sld('aP','Group A: pairings',0,12,1,s.aP,'');h+=sld('bP','Group B: pairings',0,12,1,s.bP,'');}
+    else{h+=sld('aS','Group A: shock',.1,3,.1,s.aS,' mA');h+=sld('bS','Group B: shock',.1,3,.1,s.bS,' mA');}
+    h+=sld('subj',''+SNP()+' per group',5,15,1,s.subj,'');
+    h+='<div class="formulabox" id="fBox"></div>';}
+  else if(e==='cta'){
+    h+='<div class="ctrl"><label>Assigned experiment</label><select id="c_design">'+
+      '<option value="1"'+(s.design===1?' selected':'')+'>1 &middot; Three CS-US intervals (taste + lithium chloride)</option>'+
+      '<option value="2"'+(s.design===2?' selected':'')+'>2 &middot; Buzzer versus taste as a predictor of shock</option>'+
+      '<option value="3"'+(s.design===3?' selected':'')+'>3 &middot; CS type by US type (2 &times; 2)</option></select></div>'+
+      '<button class="mini" id="bAssign" style="width:100%;margin-bottom:11px;">Assign me an experiment at random</button>'+
+      '<div class="hint" style="margin-bottom:11px;"><b>Hold everything else constant.</b> Change only the value that is your actual independent variable. Do not adjust saccharin concentration, lithium chloride dose, shock intensity, or buzzer volume between groups unless that is specifically what you were assigned to test.</div>';
+    if(s.design===1){
+      h+=sld('conc','Saccharin concentration',.1,3,.1,s.conc,' %');
+      h+=sld('dose','Lithium chloride dose',0,120,5,s.dose,' mg/kg');
+      h+=sld('i1','Group 1: CS-US interval',1,180,1,s.i1,' min');
+      h+=sld('i2','Group 2: CS-US interval',1,180,1,s.i2,' min');
+      h+=sld('i3','Group 3: CS-US interval',1,180,1,s.i3,' min');}
+    else if(s.design===2){
+      h+=sld('conc','Saccharin concentration',.1,3,.1,s.conc,' %');
+      h+=sld('buzz','Buzzer volume',50,90,1,s.buzz,' dB');
+      h+=sld('mA','Shock intensity',0,1,.05,s.mA,' mA');
+      h+=sld('ivm','CS-US interval (all groups)',1,180,1,s.ivm,' min');}
+    else{
+      h+=sld('conc','Saccharin concentration',.1,3,.1,s.conc,' %');
+      h+=sld('dose','Lithium chloride dose',0,120,5,s.dose,' mg/kg');
+      h+=sld('mA','Shock intensity',0,1,.05,s.mA,' mA');
+      h+=sld('ivm','CS-US interval (all groups)',1,180,1,s.ivm,' min');}
+    h+=sld('subj',''+SNP()+' per group',5,15,1,s.subj,'');
+    h+='<div class="designbox" id="dBox"></div>';}
+  else if(e==='preexp'){
+    h+='<div class="ctrl"><label>Effect to demonstrate</label><select id="c_effect">'+
+      '<option value="cs"'+(s.effect==='cs'?' selected':'')+'>CS preexposure (latent inhibition)</option>'+
+      '<option value="us"'+(s.effect==='us'?' selected':'')+'>US preexposure (blocking by the context)</option>'+
+      '<option value="li"'+(s.effect==='li'?' selected':'')+'>Learned irrelevance (zero contingency)</option></select></div>';
+    h+=sld('p1','Phase 1 trials (experimental group)',1,25,1,s.p1,' trials');
+    h+=sld('p2','Phase 2 trials (both groups)',1,25,1,s.p2,' trials');
+    /* CS preexposure presents the tone alone in Phase 1, so there is no Phase 1 shock to set. */
+    if(s.effect!=='cs')h+=sld('s1','Phase 1 shock intensity',.1,3,.1,s.s1,' mA');
+    h+=sld('s2','Phase 2 shock intensity',.1,3,.1,s.s2,' mA');
+    h+=sld('subj',''+SNP()+' per group',5,15,1,s.subj,'');
+    h+='<div class="formulabox" id="fBox"></div><div class="designbox" id="dBox"></div>';}
+  else{
+    h+='<div class="ctrl"><label>Empirical question</label><select id="c_q">'+
+      '<option value="p1trials"'+(s.q==='p1trials'?' selected':'')+'>Number of pairings in Phase 1</option>'+
+      '<option value="p2trials"'+(s.q==='p2trials'?' selected':'')+'>Number of pairings in Phase 2</option>'+
+      '<option value="s1"'+(s.q==='s1'?' selected':'')+'>Shock intensity in Phase 1</option>'+
+      '<option value="s2"'+(s.q==='s2'?' selected':'')+'>Shock intensity in Phase 2</option></select></div>';
+    const isT=(s.q==='p1trials'||s.q==='p2trials');
+    h+=isT?sld('expVal','Experimental group value',1,25,1,s.expVal,' trials')
+          :sld('expVal','Experimental group value',.1,3,.1,s.expVal,' mA');
+    h+=sld('subj',''+SNP()+' per group',5,15,1,s.subj,'');
+    h+='<div class="formulabox" id="fBox"></div><div class="designbox" id="dBox"></div>';}
+  $('controls').innerHTML=h;
+  ROOT.querySelectorAll('#controls input[type=range]').forEach(i=>{i.oninput=()=>{const k=i.id.slice(2),v=parseFloat(i.value),sp=parseFloat(i.step);P[e][k]=v;
+    const d=$('v_'+k);if(d)d.textContent=sp>=1?v:sp<.1?v.toFixed(2):v.toFixed(1);
+    if(e==='acq')updIvType();if(e==='intensity')resetIntensity();if(e==='cer')resetCer();
+    if(e==='blocking')resetBlk();if(e==='cta')resetCta();if(e==='preexp')resetPx();
+    const db=$('dBox');if(db)db.innerHTML=e==='cta'?ctaDesignText():e==='preexp'?pxDesignText():blkDesignText();};});
+  const iv=$('c_iv');if(iv&&iv.tagName==='SELECT')iv.onchange=()=>{P[e].iv=iv.value;buildControls();if(e==='intensity')resetIntensity();else resetCer();};
+  const q=$('c_q');if(q)q.onchange=()=>{P.blocking.q=q.value;P.blocking.expVal=(q.value==='p1trials')?4:(q.value==='p2trials')?16:(q.value==='s1')?.3:2.5;buildControls();resetBlk();};
+  const dg=$('c_design');if(dg)dg.onchange=()=>{P.cta.design=parseInt(dg.value,10);ctaDefaults();buildControls();resetCta();};
+  const as=$('bAssign');if(as)as.onclick=()=>{P.cta.design=1+Math.floor(Math.random()*3);ctaDefaults();buildControls();resetCta();
+    say('You have been assigned <b>Experiment '+P.cta.design+'</b>. Read the protocol panel, then set your parameters.','done');};
+  const ef=$('c_effect');if(ef)ef.onchange=()=>{P.preexp.effect=ef.value;buildControls();resetPx();};
+
+  if(e==='acq')updIvType();
+  if($('fBox'))$('fBox').innerHTML=srText(P[e].formula);
+  if($('dBox'))$('dBox').innerHTML=e==='cta'?ctaDesignText():e==='preexp'?pxDesignText():blkDesignText();
+  setLegend();
+  buildRunArea();
+}
+function ctaDefaults(){const s=P.cta;
+  if(s.design===1){s.i1=5;s.i2=30;s.i3=120;s.conc=1.0;s.dose=80;}
+  else if(s.design===2){s.ivm=1;s.mA=.8;s.conc=1.0;s.buzz=75;}
+  else{s.ivm=1;s.mA=.8;s.dose=80;s.conc=1.0;s.buzz=75;}}
+function updIvType(){const el=$('ivType');if(!el)return;const t=intervalType(P.acq.interval);
+  el.innerHTML='This is <b>'+t+' conditioning</b>. '+(t==='delay'?'The metronome stays on and food arrives while it is still sounding. This conditions best.'
+    :t==='simultaneous'?'The CS and US occur together, which conditions poorly.':'Food arrives after the metronome stops, which conditions more weakly than delay.');}
+function blkParams(group){
+  const s=P.blocking,p={...KAMIN};
+  if(group==='exp'){
+    if(s.q==='p1trials')p.p1=s.expVal;else if(s.q==='p2trials')p.p2=s.expVal;
+    else if(s.q==='s1')p.s1=s.expVal;else p.s2=s.expVal;}
+  return p;}
+function blkDesignText(){
+  const a=blkParams('std'),b=blkParams('exp'),n=P.blocking.subj;
+  const f=p=>'Phase 1: '+p.p1+' tone trials at '+p.s1.toFixed(1)+' mA &nbsp;&middot;&nbsp; Phase 2: '+p.p2+' compound trials at '+p.s2.toFixed(1)+' mA';
+  return '<b>Standard group</b> (n = '+n+'): '+f(a)+'<br><b>Experimental group</b> (n = '+n+'): '+f(b);}
+function buildRunArea(){
+  const e=E.exp;let h='';
+  if(e==='acq') h='<button class="runbtn" id="bRun">Start session</button><button class="runbtn alt" id="bSkip" disabled>Fast-forward to the next measurement trial</button>';
+  else h='<button class="runbtn" id="bRun">Start</button>';
+  h+='<div class="sessrow">'+
+    (e==='acq'?'<button class="mini" id="bPace">Drop pace: '+paceName()+'</button>':'')+
+    '<button class="mini'+(E.sound?' on':'')+'" id="bSnd">Sound: '+(E.sound?'on':'off')+'</button>'+
+    '<button class="mini" id="bResetAll">Reset</button></div>';
+  $('runArea').innerHTML=h;
+  const r=$('bRun');if(r)r.onclick=onRun;
+  const sk=$('bSkip');if(sk)sk.onclick=fastForward;
+  const pc=$('bPace');if(pc)pc.onclick=()=>{E.dropPace=E.dropPace===1.25?1.9:E.dropPace===1.9?.8:1.25;pc.textContent='Drop pace: '+paceName();};
+  const sn=$('bSnd');sn.onclick=()=>{E.sound=!E.sound;sn.textContent='Sound: '+(E.sound?'on':'off');sn.classList.toggle('on',E.sound);if(!E.sound)csOffSound();};
+  $('bResetAll').onclick=()=>setExp(E.exp);
+}
+function paceName(){return E.dropPace===1.9?'slower':E.dropPace===.8?'faster':'normal';}
+
+/* ================= EXPERIMENT 1 ================= */
+function startAcq(){
+  const s=P.acq;
+  E.sess={kind:'acq',subjTotal:s.subj,acqN:s.acq,extN:s.ext,N:s.acq+s.ext,trialIdx:0,
+    V:0,lr:rnd(.78,1.22),alpha:alphaFromDb(s.csDb),lambda:lambdaFromG(s.usG),tau:tauFromInterval(s.interval),
+    rows:[],ia:[],ff:false,waiting:true};
+  E.last=null;E.trial=null;clearChart();setDots(s.subj,0);setSteps(1);
+  buildAcqSheet();buildTask();
+  $('bRun').textContent='Run Trial 1';$('bSkip').disabled=false;
+  cue('watch','Session ready. '+DOG_NAME()+' is in the apparatus. Press <b>Run Trial 1</b> when you are ready.');
+  say('Trials run only when you press the button, so take your time between them.','');setPhase('ready');
+}
+function prepTrial(){
+  const S=E.sess;if(!S)return;
+  if(S.trialIdx>=S.N){finishSubject();return;}
+  const num=S.trialIdx+1,measuring=(num%5===0),isAcq=S.trialIdx<S.acqN;
+  $('tTrial').innerHTML='Trial <b>'+num+' of '+S.N+'</b>';
+  $('tSubj').innerHTML='Subject <b>'+DOG_NAME()+'</b>';
+  setPhase(isAcq?'acquisition':'extinction');
+  $('bRun').disabled=false;
+  $('bRun').textContent=(measuring?'Run measurement Trial ':'Run Trial ')+num;
+  $('bSkip').disabled=measuring||S.trialIdx>=S.N-1;
+  if(measuring)cue('count','<b>Trial '+num+' is a measurement trial.</b> When it starts, count every drop of saliva that falls from '+DOG_NAME()+'. Tap once per drop. Do not count the food.');
+  else cue('watch','Trial '+num+' is an observation trial. Watch what happens. No counting required.');
+  S.waiting=true;
+}
+function beginTrial(){
+  const S=E.sess;if(!S||!S.waiting)return;
+  S.waiting=false;
+  const isAcq=S.trialIdx<S.acqN,lam=isAcq?S.lambda:0;
+  /* Measure the response the subject brings INTO this trial, built from every
+     prior pairing, then update V afterward for the next trial. Updating first
+     and measuring the same trial off the new value made trial 1 show
+     salivation before the subject had ever experienced the US even once. */
+  const actual=Math.max(0,Math.round(gauss(S.V,2.2)));
+  S.V=rw(S.V,lam,S.alpha*S.tau*S.lr,BETA);
+  const num=S.trialIdx+1,measuring=(num%5===0)&&!S.ff;
+  const iv=P.acq.interval,dropStart=measuring?2.2:.2,gap=measuring?E.dropPace:.05;
+  /* The metronome has to still be sounding while the drops are being counted.
+     Size the CS to the whole drop sequence, or the CS visibly ends long before
+     the CR does. The US still arrives at the interval the student set. */
+  const dropsEnd=dropStart+Math.max(0,actual-1)*gap;
+  const csDur=measuring?Math.max(iv+2,dropsEnd+1.2):2.2;
+  /* Extinction is the CS presented ALONE: no US ever arrives. hasUS gates every
+     place the US could show or sound, so a leftover usAt doesn't fire one. */
+  E.trial={num,isAcq,actual,measuring,student:0,t:0,fallen:0,csDur,hasUS:isAcq,
+    usAt:Math.min(iv,csDur-.5),usDone:false,
+    dropGap:gap,nextDrop:dropStart,lastDropT:0,ended:false,recorded:false,lastTick:-9};
+  E.drops=[];
+  $('bRun').disabled=true;$('bSkip').disabled=true;
+  if(measuring){cue('count','<b>Counting now.</b> Tap once for each drop. The trial ends on its own.');
+    say('Measurement trial '+num+'. Count the drops as they fall.','');}
+  else cue('watch','Observing trial '+num+'.');
+  buildTask();
+}
+function trialTick(dt){
+  const T=E.trial;if(!T||T.ended)return;
+  T.t+=dt;
+  const csOn=T.t<T.csDur,tickGap=T.measuring?1.0:.25;
+  if(csOn&&T.t-T.lastTick>tickGap){T.lastTick=T.t;snd('tick');}
+  if(T.hasUS&&!T.usDone&&T.t>=T.usAt){T.usDone=true;snd('food');E.flash.us=1;E.mouth=1;}
+  if(T.fallen<T.actual&&T.t>=T.nextDrop){T.nextDrop=T.t+T.dropGap;T.fallen++;T.lastDropT=T.t;E.drops.push({y:0,t:0});if(T.measuring)snd('drop');}
+  $('csPill').textContent=csOn?'CS on':'CS off';$('csPill').classList.toggle('on',csOn);
+  /* On a measurement trial, hold the trial open after the final drop so the count
+     is not cut off the instant the last one lands. */
+  const tail=T.measuring?T.lastDropT+2:0;
+  if(T.fallen>=T.actual&&T.t>Math.max(T.csDur,T.hasUS?T.usAt+1:0,tail)){T.ended=true;endTrial();}
+}
+function endTrial(){
+  const T=E.trial,S=E.sess;
+  if(T.measuring){setPhase('record');
+    cue('rec','<b>Trial '+T.num+' complete.</b> You counted <b>'+T.student+'</b> drops. Write that on your data sheet, then record it below.');
+    say('Take a moment. When you are ready, record your count and continue.','');buildTask();}
+  else{S.trialIdx++;
+    if(S.ff&&S.trialIdx<S.N&&(S.trialIdx+1)%5!==0){setTimeout(()=>{prepTrial();beginTrial();},220);return;}
+    S.ff=false;prepTrial();}
+}
+function recordTrial(){
+  const T=E.trial,S=E.sess;if(!T||T.recorded)return;
+  T.recorded=true;
+  S.rows.push({subject:1,trial:T.num,phase:T.isAcq?'acquisition':'extinction',actual:T.actual,student:T.student});
+  const ag=1-Math.abs(T.actual-T.student)/Math.max(1,Math.max(T.actual,T.student));
+  S.ia.push(ag);buildAcqSheet();
+  say('Recorded <b>'+T.student+'</b>. The apparatus logged '+T.actual+'. Agreement '+(ag*100).toFixed(0)+'%.',ag>.85?'done':'bad');
+  S.trialIdx++;prepTrial();buildTask();
+}
+function fastForward(){const S=E.sess;if(!S||!S.waiting)return;S.ff=true;beginTrial();}
+function finishSubject(){
+  const S=E.sess;let all=S.rows.slice();
+  for(let k=1;k<S.subjTotal;k++){let V=0,lr=rnd(.78,1.22);
+    for(let i=0;i<S.N;i++){const lam=i<S.acqN?S.lambda:0;
+      /* Same pre-trial-measurement order as the interactive subject, so the
+         bulk-simulated group mean matches the curve the student watched. */
+      const a=Math.max(0,Math.round(gauss(V,2.2)));
+      V=rw(V,lam,S.alpha*S.tau*lr,BETA);
+      if((i+1)%5===0)all.push({subject:k+1,trial:i+1,phase:i<S.acqN?'acquisition':'extinction',actual:a,student:''});}
+    setDots(S.subjTotal,k+1);}
+  const trials=[...new Set(all.map(r=>r.trial))].sort((a,b)=>a-b);
+  const meanActual=trials.map(t=>mean(all.filter(r=>r.trial===t).map(r=>r.actual)));
+  const yours=trials.map(t=>{const r=S.rows.find(x=>x.trial===t);return r?r.student:null;});
+  const ioa=S.ia.length?mean(S.ia):null;
+  E.last={type:'acq',trials,meanActual,yours,flat:all,acqN:S.acqN,ioa,params:{...P.acq},subject:DOG_NAME()};
+  E.trial=null;drawAcqChart();buildAcqSheet();setPhase('complete');setSteps(2);
+  $('bRun').textContent='Run again';$('bRun').disabled=false;$('bSkip').disabled=true;
+  cue('rec','<b>Session complete.</b> '+(ioa!==null?'Mean agreement '+(ioa*100).toFixed(0)+'%. ':'')+'Export the CSV for your figure.');
+  say('All '+S.N+' trials done. The data sheet below shows the whole group.','done');buildTask();
+}
+function buildAcqSheet(){
+  const S=E.sess;
+  if(E.last&&E.last.type==='acq'){
+    const d=E.last;let h='<table><tr><th>Trial</th><th>Your count</th><th>Apparatus</th><th>Group mean</th></tr>';
+    d.trials.forEach((t,i)=>{const s1=d.flat.find(r=>r.subject===1&&r.trial===t);
+      h+='<tr><td class="k">'+t+'</td><td class="k">'+(d.yours[i]===null?'&mdash;':d.yours[i])+'</td><td class="k">'+(s1?s1.actual:'')+'</td><td class="k">'+d.meanActual[i].toFixed(1)+'</td></tr>';});
+    h+='</table>';
+    if(d.ioa!==null)h+='<div class="statgrid" style="margin-top:10px;"><div class="stat"><b>'+(d.ioa*100).toFixed(0)+'%</b><span>Mean agreement</span></div>'+
+      '<div class="stat"><b>'+d.trials.length+'</b><span>Measurement trials</span></div><div class="stat"><b>'+d.params.subj+'</b><span>Subjects</span></div></div>';
+    $('tableWrap').innerHTML=h;return;}
+  if(!S){$('tableWrap').innerHTML='';return;}
+  let h='<table><tr><th>Trial</th><th>Phase</th><th>Your count</th></tr>';
+  for(let n=5;n<=S.N;n+=5){const r=S.rows.find(x=>x.trial===n),live=E.trial&&E.trial.num===n&&!E.trial.recorded;
+    h+='<tr class="'+(live?'live':'')+'"><td class="k">'+n+'</td><td>'+(n<=S.acqN?'acquisition':'extinction')+'</td><td class="k">'+(r?r.student:live?'counting':'&mdash;')+'</td></tr>';}
+  h+='</table>';$('tableWrap').innerHTML=h;
+}
+function tallyDrop(){const T=E.trial;if(E.exp!=='acq'||!T||!T.measuring||T.ended||T.recorded)return;
+  T.student++;const n=$('tallyN');if(n)n.textContent=T.student;}
+
+/* ================= EXPERIMENT 2 ================= */
+function resetIntensity(){
+  E.int={pred:null,group:null,A:[],B:[],cur:null,idx:0};
+  E.last=null;clearChart();$('tableWrap').innerHTML='';setSteps(0);buildTask();cue('');
+  const r=$('bRun');if(r){r.disabled=true;r.textContent='Commit a prediction first';}
+  setDots(4,0);setPhase('design');
+  say('Set the independent variable and a value for each group, then commit to a prediction.','');
+}
+function intValues(){const s=P.intensity,k=s.iv;
+  return{k,a:k==='cs'?s.aC:k==='us'?s.aU:s.aT,b:k==='cs'?s.bC:k==='us'?s.bU:s.bT,u:k==='cs'?' dB':k==='us'?' g':' s'};}
+function commitPred(p){
+  E.int.pred=p;E.int.group='A';setSteps(2);
+  ROOT.querySelectorAll('#taskArea .cb').forEach(b=>b.classList.toggle('sel',b.dataset.p===p));
+  const r=$('bRun');r.disabled=false;r.textContent='Run '+SN()+' 1 of Group A';
+  const v=intValues();
+  say('Hypothesis recorded. Now condition the '+snp()+' one at a time. Each runs 20 acquisition trials; you watch the final trial.','');
+  cue('watch','Press <b>Run '+SN()+' 1 of Group A</b>. You will see the final acquisition trial for that animal.');
+  setDots(4,1);buildTask();
+}
+function runNextDog(){
+  const I=E.int,s=P.intensity,v=intValues(),val=I.group==='A'?v.a:v.b;
+  let alpha=alphaFromDb(75),lambda=lambdaFromG(10),tau=tauFromInterval(5);
+  if(v.k==='cs')alpha=alphaFromDb(val);else if(v.k==='us')lambda=lambdaFromG(val);else tau=tauFromInterval(val);
+  let V=0,lr=rnd(.78,1.22);for(let i=0;i<20;i++)V=rw(V,lambda,alpha*tau*lr,BETA);
+  const drops=Math.max(0,gauss(V,2.2)),n=Math.max(0,Math.round(drops));
+  I.cur={drops,n,t:0,fallen:0,nextDrop:.6,csDur:3.2,usAt:1.6,usDone:false,lastTick:-9,ended:false};
+  E.drops=[];
+  $('bRun').disabled=true;
+  const idx=(I.group==='A'?I.A.length:I.B.length)+1;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+idx+', Group '+I.group+'</b>';
+  setPhase('group '+I.group+', final trial');
+  cue('watch','<b>'+SN()+' '+idx+', Group '+I.group+'.</b> This is trial 20, the final acquisition trial. Watch the CR.');
+  buildTask();
+}
+function intTick(dt){
+  const I=E.int;if(!I||!I.cur||I.cur.ended)return;const C=I.cur;
+  C.t+=dt;
+  const csOn=C.t<C.csDur;
+  if(csOn&&C.t-C.lastTick>.5){C.lastTick=C.t;snd('tick');}
+  if(!C.usDone&&C.t>=C.usAt){C.usDone=true;snd('food');E.flash.us=1;E.mouth=1;}
+  if(C.fallen<C.n&&C.t>=C.nextDrop){C.nextDrop=C.t+.22;C.fallen++;E.drops.push({y:0,t:0});snd('drop');}
+  $('csPill').textContent=csOn?'CS on':'CS off';$('csPill').classList.toggle('on',csOn);
+  if(C.fallen>=C.n&&C.t>C.csDur+.8){C.ended=true;dogDone();}
+}
+function dogDone(){
+  const I=E.int,C=I.cur,v=intValues();
+  if(I.group==='A')I.A.push(C.drops);else I.B.push(C.drops);
+  const done=I.group==='A'?I.A.length:I.B.length,total=P.intensity.subj;
+  cue('rec',SN()+' recorded: <b>'+C.drops.toFixed(1)+' drops</b> on the final trial.');
+  intLive();buildTask();
+  if(done<total){$('bRun').disabled=false;$('bRun').textContent='Run '+SN()+' '+(done+1)+' of Group '+I.group;
+    say('Group '+I.group+': '+done+' of '+total+' '+snp()+' complete.','');}
+  else if(I.group==='A'){I.group='B';$('bRun').disabled=false;$('bRun').textContent='Run '+SN()+' 1 of Group B';
+    setSteps(3);setDots(4,3);say('Group A complete ('+I.A.length+' '+snp()+'). Now run Group B.','done');}
+  else finishIntensity();
+}
+function finishIntensity(){
+  const I=E.int,v=intValues();
+  E.last={type:'intensity',kind:v.k,aVal:v.a,bVal:v.b,unit:v.u,A:I.A,B:I.B,
+    stats:{aM:mean(I.A),aSD:sd(I.A),bM:mean(I.B),bSD:sd(I.B)},pred:I.pred};
+  drawBars(E.last.stats,'A: '+v.a+v.u,'B: '+v.b+v.u,'Drops at final acquisition trial');
+  buildIntTable();setPhase('complete');setSteps(4);setDots(4,4);
+  const st=E.last.stats,winner=Math.abs(st.aM-st.bM)<1.5?'N':st.aM>st.bM?'A':'B',ok=I.pred===winner;
+  $('bRun').disabled=false;$('bRun').textContent='Run again';
+  cue('rec','<b>Both groups complete.</b> Export the CSV for your <i>t</i> test.');
+  say('Both groups complete. '+
+    (ok?'Your hypothesis was <b>supported</b>.':'Your hypothesis was <b>not supported</b>.')+
+    ' Compute each group&rsquo;s mean and SD from the data sheet to see by how much.',ok?'done':'bad');
+  buildTask();
+}
+function buildIntTable(){
+  const d=E.last;
+  /* The individual final-trial scores, not a precomputed mean and SD: students
+     compute those themselves for their t test and table. */
+  const chip=a=>a.map((x,i)=>'<span>'+(i+1)+': '+x.toFixed(1)+'</span>').join('');
+  $('tableWrap').innerHTML=
+    '<div style="font-size:12px;font-weight:600;">Group A ('+d.aVal+d.unit+'), n = '+d.A.length+'</div>'+
+    '<div class="vals">'+chip(d.A)+'</div>'+
+    '<div style="font-size:12px;font-weight:600;margin-top:10px;">Group B ('+d.bVal+d.unit+'), n = '+d.B.length+'</div>'+
+    '<div class="vals">'+chip(d.B)+'</div>'+
+    '<div class="hint" style="margin-top:8px;">These are the final-trial drop counts for every '+sn()+'. Compute the mean and standard deviation for each group yourself, for your <i>t</i> test and table.</div>';}
+
+/* ================= EXPERIMENT 4: CER ================= */
+function cerVals(){const s=P.cer,k=s.iv;
+  return{k,a:k==='pairings'?s.aP:s.aS,b:k==='pairings'?s.bP:s.bS,u:k==='pairings'?' pairings':' mA'};}
+function cerSubject(val){
+  const s=P.cer,pairings=s.iv==='pairings'?val:6,shock=s.iv==='shock'?val:1;
+  const lam=clamp(shock/2.2,0,1),a=.32*rnd(.75,1.25);
+  let V=0;for(let i=0;i<pairings;i++)V=rw(V,lam,a,.6);
+  const supp=clamp(V,0,.97);
+  const A=Math.max(2,Math.round(gauss(16,2.6)));
+  const B=Math.max(0,Math.round(A*(1-supp)+gauss(0,1.1)));
+  return{A,B,supp,SR:srCalc(A,B,s.formula)};
+}
+function resetCer(){
+  E.cerX={stage:'design',obs:null,obsA:null,obsB:null,A:[],B:[],group:'A'};
+  E.last=null;clearChart();$('tableWrap').innerHTML='';cue('');setSteps(0);setDots(5,0);setPhase('design');
+  const r=$('bRun');if(r){r.disabled=false;r.textContent='Observe '+SN()+' 1 of Group A';}
+  buildTask();
+  say('Set the design and the formula, then observe '+SN()+' 1 and take the data yourself.','');
+}
+function startObservation(){
+  /* The first subject of EACH group is hand-counted, not just Group A's, so a
+     student cannot pass off a possibly-atypical single observation as evidence
+     for both conditions. */
+  const v=cerVals(),X=E.cerX,val=X.group==='A'?v.a:v.b,sub=cerSubject(val);
+  /* The observation ends the moment the buzzer does. Any run-on time would show
+     the subject pressing after "counting is done", which reads as uncounted data. */
+  X.obs={t:0,phase:'silent',rec:[],cum:0,nextPress:0,studentA:0,studentB:0,
+    appA:0,appB:0,supp:sub.supp,done:false,silentEnd:18,buzzEnd:36,total:36};
+  X.stage='observing';
+  setSteps(1);setDots(5,X.group==='A'?1:3);setPhase('silent period');
+  $('bRun').disabled=true;$('tSubj').innerHTML='Subject <b>'+SN()+' 1, Group '+X.group+'</b>';
+  cue('watch','<b>Silent period, Group '+X.group+'.</b> Count every lever press with the grey button.');
+  say('The '+sn()+' is responding on the VI schedule. Count presses. When the buzzer starts, switch to the purple button.','');
+  buildTask();
+}
+function cerTick(dt){
+  const X=E.cerX;if(!X||!X.obs||X.obs.done)return;
+  const O=X.obs;O.t+=dt;
+  if(O.phase==='silent'&&O.t>=O.silentEnd){O.phase='buzz';csOnSound('buzz');setPhase('buzzer on');
+    cue('count','<b>Buzzer on.</b> Now count presses with the purple button.');
+    say('The buzzer is the CS that was paired with shock. Keep counting.','');buildTask();}
+  if(O.t>=O.total){O.phase='after';O.done=true;csOffSound();setPhase('compute');setSteps(2);setDots(5,2);
+    cue('rec','<b>Observation complete.</b> You counted A = '+O.studentA+' and B = '+O.studentB+'. Compute the suppression ratio.');
+    say('Use the formula shown in the parameters panel.','');buildTask();return;}
+  const rate=O.phase==='buzz'?(0.85*(1-O.supp)+.02):0.85;
+  if(O.t>=O.nextPress){O.cum++;O.rec.push({t:O.t,c:O.cum,cs:O.phase==='buzz'});
+    if(O.phase==='silent')O.appA++;else if(O.phase==='buzz')O.appB++;
+    snd('press');E.flash.press=1;fearPress();O.nextPress=O.t+rnd(.7,1.3)/Math.max(.08,rate);}
+  drawCerLive();
+}
+function tallyPress(which){
+  const X=E.cerX;if(!X||!X.obs||X.obs.done)return;const O=X.obs;
+  if(which==='A'&&O.phase==='silent'){O.studentA++;const n=$('tA');if(n)n.textContent=O.studentA;}
+  if(which==='B'&&O.phase==='buzz'){O.studentB++;const n=$('tB');if(n)n.textContent=O.studentB;}
+}
+function checkCerSR(){
+  const X=E.cerX,O=X.obs;if(!O||!O.done)return;
+  const v=parseFloat($('inSR').value);
+  if(isNaN(v)){say('Enter your computed ratio first.','bad');return;}
+  const yours=srCalc(O.studentA,O.studentB,P.cer.formula),close=Math.abs(v-yours)<.03;
+  if(!close){say('From your counts of A = '+O.studentA+' and B = '+O.studentB+', the formula gives <b>'+yours.toFixed(2)+'</b>. Check your arithmetic.','bad');return;}
+  O.studentSR=v;
+  const sub={A:O.appA,B:O.appB,SR:srCalc(O.appA,O.appB,P.cer.formula)};
+  /* Snapshot this group's hand count before the next observation overwrites X.obs. */
+  if(X.group==='A'){X.A.push(sub);X.obsA={A:O.studentA,B:O.studentB,SR:O.studentSR};}
+  else{X.B.push(sub);X.obsB={A:O.studentA,B:O.studentB,SR:O.studentSR};}
+  cerRecorded(sub,'Correct. Your ratio matches your counts.');
+}
+function runNextRat(){
+  const X=E.cerX,v=cerVals();
+  const val=X.group==='A'?v.a:v.b,sub=cerSubject(val);
+  if(X.group==='A')X.A.push(sub);else X.B.push(sub);
+  cerRecorded(sub);
+}
+/* Shared tail for both a hand-counted subject (checkCerSR) and an
+   auto-recorded one (runNextRat). Each group's first subject is always
+   hand-counted, so completing Group A hands off to a manual observation of
+   Group B's first subject rather than straight into auto-recording. */
+function cerRecorded(sub,note){
+  const X=E.cerX,s=P.cer;
+  snd('press');
+  const done=X.group==='A'?X.A.length:X.B.length;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+done+', Group '+X.group+'</b>';
+  cue('rec',(note?'<b>'+note+'</b> ':'')+SN()+' '+done+' of Group '+X.group+': A = '+sub.A+', B = '+sub.B+', SR = <b>'+sub.SR.toFixed(2)+'</b>');
+  cerLive();
+  if(done<s.subj){
+    X.stage='running';setSteps(3);setDots(5,3);
+    $('bRun').disabled=false;$('bRun').textContent='Run '+SN()+' '+(done+1)+' of Group '+X.group;
+    say('Group '+X.group+': '+done+' of '+s.subj+' '+snp()+' complete.','');
+  }else if(X.group==='A'){
+    X.group='B';X.stage='design';
+    $('bRun').disabled=false;$('bRun').textContent='Observe '+SN()+' 1 of Group B';
+    say('Group A complete, M = <b>'+mean(X.A.map(r=>r.SR)).toFixed(2)+'</b>. Now observe '+SN()+' 1 of Group B and take the data yourself.','done');
+  }else{finishCer();return;}
+  buildTask();
+}
+function finishCer(){
+  const X=E.cerX,v=cerVals();
+  const aSR=X.A.map(r=>r.SR),bSR=X.B.map(r=>r.SR);
+  E.last={type:'cer',kind:v.k,aVal:v.a,bVal:v.b,unit:v.u,formula:P.cer.formula,
+    A:X.A,B:X.B,observer:{A:X.obsA,B:X.obsB},
+    stats:{aM:mean(aSR),aSD:sd(aSR),bM:mean(bSR),bSD:sd(bSR)}};
+  drawBars(E.last.stats,'A: '+v.a+v.u,'B: '+v.b+v.u,'Suppression ratio');
+  buildCerTable();setPhase('complete');setSteps(4);setDots(5,4);
+  $('bRun').disabled=false;$('bRun').textContent='Run again';
+  const st=E.last.stats,dir='Lower ratios mean stronger fear of the CS.';
+  cue('rec','<b>Design complete.</b> Export the CSV for your <i>t</i> test.');
+  say('Group A M = <b>'+st.aM.toFixed(2)+'</b> (SD '+st.aSD.toFixed(2)+'), Group B M = <b>'+st.bM.toFixed(2)+'</b> (SD '+st.bSD.toFixed(2)+'). '+dir,'done');
+  buildTask();
+}
+function buildCerTable(){
+  const d=E.last;if(!d||d.type!=='cer')return;
+  $('tableWrap').innerHTML='<table><tr><th>Group</th><th>n</th><th>M</th><th>SD</th></tr>'+
+    '<tr><td>A ('+d.aVal+d.unit+')</td><td class="k">'+d.A.length+'</td><td class="k">'+d.stats.aM.toFixed(3)+'</td><td class="k">'+d.stats.aSD.toFixed(3)+'</td></tr>'+
+    '<tr><td>B ('+d.bVal+d.unit+')</td><td class="k">'+d.B.length+'</td><td class="k">'+d.stats.bM.toFixed(3)+'</td><td class="k">'+d.stats.bSD.toFixed(3)+'</td></tr></table>'+
+    '<div class="hint">'+srText(d.formula)+'</div>';
+}
+
+/* ================= EXPERIMENT 5: BLOCKING ================= */
+function blkSubject(pr){
+  const a=.3*rnd(.8,1.2),b=.6;
+  let Vt=0,Vl=0;
+  const lam1=clamp(pr.s1,.1,3)*.55,lam2=clamp(pr.s2,.1,3)*.55;
+  /* Phase 1: tone alone, so sumV is just Vt. */
+  for(let i=0;i<pr.p1;i++)Vt=rw(Vt,lam1,a,b);
+  /* Phase 2: tone and light in compound, so both update against the SUMMED
+     strength. That competition is what blocks the light. */
+  for(let i=0;i<pr.p2;i++){const s=Vt+Vl;
+    Vt=Math.max(0,rw(Vt,lam2,a,b,s));Vl=Math.max(0,rw(Vl,lam2,a,b,s));}
+  return{Vt,Vl,tone:blkTest(Vt),light:blkTest(Vl)};
+}
+function blkTest(V){
+  const supp=clamp(V/.55,0,.95);
+  const A=Math.max(2,Math.round(gauss(16,2.6)));
+  const B=Math.max(0,Math.round(A*(1-supp)+gauss(0,1.1)));
+  return{A,B,supp,SR:srCalc(A,B,P.blocking.formula)};
+}
+function resetBlk(){
+  E.blk={stage:'design',Vt:0,Vl:0,trial:0,t:0,running:false,csTone:false,csLight:false,pred:null,
+    a:.3*rnd(.8,1.2),test:null,toneRes:null,lightRes:null,std:[],exp:[],group:'std'};
+  E.last=null;clearChart();$('tableWrap').innerHTML='';cue('');setSteps(0);setDots(7,0);setPhase('design');
+  const r=$('bRun');if(r){r.disabled=false;r.textContent='Condition '+SN()+' 1: run Phase 1';}
+  drawVBars(0,0);buildTask();
+  say('Set your empirical question and the experimental value. '+SN()+' 1 comes from the standard group.','');
+}
+function blkRunPhase(n){
+  const B=E.blk,pr=blkParams('std');
+  B.phaseN=n;B.total=n===1?pr.p1:pr.p2;B.trial=0;B.t=0;B.running=true;
+  B.lam=n===1?clamp(pr.s1,.1,3)*.55:clamp(pr.s2,.1,3)*.55;
+  setPhase('standard group \u00b7 phase '+n);setSteps(n===1?1:3);setDots(7,n===1?1:3);
+  $('bRun').disabled=true;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' 1, standard group</b>';
+  cue('watch','<b>Standard group, Phase '+n+'.</b> '+(n===1?'The tone alone is paired with shock. Watch the tone bar.':'The tone and light together are paired with shock. Watch the light bar.'));
+  say(''+SN()+' 1 is a <b>standard group</b> rat. Running '+B.total+' trials, each one CS presentation followed by shock.','');
+}
+function blkTick(dt){
+  const B=E.blk;if(!B||!B.running)return;B.t+=dt;
+  if(B.t>=1.4){B.t=0;B.csTone=true;B.csLight=B.phaseN===2;
+    csOnSound('tone');
+    const sum=B.phaseN===1?B.Vt:(B.Vt+B.Vl),d=B.a*.6*(B.lam-sum);
+    B.Vt=Math.max(0,B.Vt+d);if(B.phaseN===2)B.Vl=Math.max(0,B.Vl+d);
+    setTimeout(()=>{snd('shock');E.flash.shock=.5;csOffSound();B.csTone=false;B.csLight=false;},700);
+    B.trial++;drawVBars(B.Vt/.55,B.Vl/.55);
+    $('tTrial').innerHTML='Trial <b>'+B.trial+' of '+B.total+'</b>';
+    if(B.trial>=B.total){B.running=false;$('bRun').disabled=false;
+      if(B.phaseN===1){B.stage='predict';setSteps(2);setDots(7,2);
+        $('bRun').textContent='Run Phase 2';
+        cue('watch','<b>Standard group, Phase 1 complete.</b> The tone predicts shock. The light has never been presented.');
+        say('Before Phase 2, predict what the light will do.','done');}
+      else{B.stage='testTone';$('bRun').textContent='Test '+SN()+' 1 with the tone';
+        setSteps(4);setDots(7,4);
+        cue('watch','<b>Standard group, Phase 2 complete.</b> Now test each element alone while the '+sn()+' lever presses.');
+        say('In the test, tone and light are presented separately with no shock. You count the presses.','done');}
+      buildTask();}}
+}
+function blkStartTest(which){
+  const B=E.blk;
+  const V=which==='tone'?B.Vt:B.Vl,supp=clamp(V/.55,0,.95);
+  /* The test ends with the CS. Run-on time would show the subject pressing
+     after the UI says counting is done, which reads as uncounted data. */
+  B.test={which,t:0,phase:'silent',rec:[],cum:0,nextPress:0,studentA:0,studentB:0,appA:0,appB:0,supp,
+    done:false,silentEnd:16,csEnd:32,total:32};
+  B.stage='testing';
+  const gname=B.group==='exp'?'experimental':'standard',idx=(B.group==='exp'?B.exp.length:B.std.length)+1;
+  setPhase(gname+' group \u00b7 test: '+which);$('bRun').disabled=true;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+idx+', '+gname+' group</b>';
+  cue('watch','<b>'+gname.charAt(0).toUpperCase()+gname.slice(1)+' group, '+SN()+' '+idx+' \u00b7 '+which.toUpperCase()+' test, silent period.</b> Count every lever press with the grey button.');
+  say('No shock is delivered during the test. Count presses in the silent period, then in the '+which+' period.','');
+  buildTask();
+}
+function blkTestTick(dt){
+  const B=E.blk;if(!B||!B.test||B.test.done)return;const T=B.test;
+  T.t+=dt;
+  if(T.phase==='silent'&&T.t>=T.silentEnd){T.phase='cs';if(T.which==='tone')csOnSound('tone');
+    setPhase(T.which+' on');
+    cue('count','<b>'+T.which.toUpperCase()+' on.</b> Count with the '+(T.which==='light'?'amber':'purple')+' button.');buildTask();}
+  if(T.t>=T.total){T.phase='after';T.done=true;csOffSound();setPhase('compute');
+    cue('rec','<b>'+T.which.toUpperCase()+' test complete.</b> You counted A = '+T.studentA+' and B = '+T.studentB+'. Compute the suppression ratio.');
+    say('Enter your ratio for the '+T.which+'.','');buildTask();return;}
+  const rate=T.phase==='cs'?(0.85*(1-T.supp)+.02):0.85;
+  if(T.t>=T.nextPress){T.cum++;T.rec.push({t:T.t,c:T.cum,cs:T.phase==='cs'});
+    if(T.phase==='silent')T.appA++;else if(T.phase==='cs')T.appB++;
+    snd('press');E.flash.press=1;fearPress();T.nextPress=T.t+rnd(.7,1.3)/Math.max(.08,rate);}
+  drawBlkTestLive();
+}
+function blkTallyPress(which){
+  const B=E.blk;if(!B||!B.test||B.test.done)return;const T=B.test;
+  if(which==='A'&&T.phase==='silent'){T.studentA++;const n=$('tA');if(n)n.textContent=T.studentA;}
+  if(which==='B'&&T.phase==='cs'){T.studentB++;const n=$('tB');if(n)n.textContent=T.studentB;}
+}
+function blkCheckSR(){
+  const B=E.blk,T=B.test;if(!T||!T.done)return;
+  const v=parseFloat($('inSR').value);
+  if(isNaN(v)){say('Enter your computed ratio first.','bad');return;}
+  const yours=srCalc(T.studentA,T.studentB,P.blocking.formula),close=Math.abs(v-yours)<.03;
+  if(!close){say('From A = '+T.studentA+' and B = '+T.studentB+', the formula gives <b>'+yours.toFixed(2)+'</b>. Check your arithmetic.','bad');return;}
+  const res={A:T.appA,B:T.appB,SR:srCalc(T.appA,T.appB,P.blocking.formula),studentSR:v};
+  if(T.which==='tone'){B.toneRes=res;B.stage='testLight';setSteps(5);setDots(7,5);
+    $('bRun').disabled=false;$('bRun').textContent='Test '+SN()+' 1 with the light';
+    cue('rec','<b>Standard group, '+SN()+' 1: tone ratio recorded.</b> Now test the same '+sn()+' with the light.');
+    say('Tone suppression ratio '+res.SR.toFixed(2)+'. Run the light test.','done');}
+  else{B.lightRes=res;
+    B.std.push({Vt:B.Vt,Vl:B.Vl,tone:B.toneRes,light:res});
+    B.stage='running';B.group='std';setSteps(6);setDots(7,6);
+    $('bRun').disabled=false;$('bRun').textContent='Run '+SN()+' 2 of the standard group';
+    cue('rec','<b>Standard group, '+SN()+' 1 complete.</b> Tone SR '+B.toneRes.SR.toFixed(2)+', light SR '+res.SR.toFixed(2)+'. Now advance the remaining '+snp()+' in the standard group.');
+    say('Compare those two numbers. That difference is the blocking effect.','done');}
+  buildTask();
+}
+function blkRunNextRat(){
+  const B=E.blk,s=P.blocking;
+  const pr=blkParams(B.group==='std'?'std':'exp'),sub=blkSubject(pr);
+  if(B.group==='std')B.std.push(sub);else B.exp.push(sub);
+  snd('press');
+  const done=B.group==='std'?B.std.length:B.exp.length;
+  const gname=B.group==='std'?'standard':'experimental';
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+done+', '+gname+' group</b>';
+  cue('rec','<b>'+gname.charAt(0).toUpperCase()+gname.slice(1)+' group, '+SN()+' '+done+':</b> tone SR <b>'+sub.tone.SR.toFixed(2)+'</b>, light SR <b>'+sub.light.SR.toFixed(2)+'</b>');
+  blkLive();buildTask();
+  if(done<s.subj){$('bRun').textContent='Run '+SN()+' '+(done+1)+' of the '+gname+' group';
+    say(gname.charAt(0).toUpperCase()+gname.slice(1)+' group: '+done+' of '+s.subj+' '+snp()+' complete.','');}
+  else if(B.group==='std'){B.group='exp';$('bRun').textContent='Run '+SN()+' 1 of the experimental group';
+    say('Standard group complete. Now run the experimental group.','done');}
+  else finishBlk();
+}
+function finishBlk(){
+  const B=E.blk,s=P.blocking;
+  const sT=B.std.map(r=>r.tone.SR),sL=B.std.map(r=>r.light.SR),
+        eT=B.exp.map(r=>r.tone.SR),eL=B.exp.map(r=>r.light.SR);
+  E.last={type:'blocking',question:s.q,expVal:s.expVal,formula:s.formula,
+    std:B.std,exp:B.exp,stdParams:blkParams('std'),expParams:blkParams('exp'),
+    observer:{tone:B.toneRes,light:B.lightRes},pred:B.pred,
+    stats:{stdToneM:mean(sT),stdToneSD:sd(sT),stdLightM:mean(sL),stdLightSD:sd(sL),
+           expToneM:mean(eT),expToneSD:sd(eT),expLightM:mean(eL),expLightSD:sd(eL)}};
+  drawBlockChart();buildBlockTable();setPhase('complete');setDots(7,7);setSteps(7);
+  $('bRun').disabled=false;$('bRun').textContent='Run again';
+  const st=E.last.stats;
+  const blockedStd=Math.abs(st.stdLightM-st.stdToneM)>.08;
+  cue('rec','<b>Both groups complete.</b> Export the CSV for your two <i>t</i> tests.');
+  say('Standard light M = <b>'+st.stdLightM.toFixed(2)+'</b>, experimental light M = <b>'+st.expLightM.toFixed(2)+'</b>. '+
+    (B.pred?'Your prediction about the light was '+(((B.pred==='weak')===blockedStd)?'<b>supported</b>':'<b>not supported</b>')+'.':''),'done');
+  buildTask();
+}
+function buildBlockTable(){
+  const d=E.last;if(!d||d.type!=='blocking')return;const s=d.stats;
+  $('tableWrap').innerHTML='<table><tr><th>Group</th><th>n</th><th>Tone M (SD)</th><th>Light M (SD)</th></tr>'+
+    '<tr><td>Standard</td><td class="k">'+d.std.length+'</td><td class="k">'+s.stdToneM.toFixed(2)+' ('+s.stdToneSD.toFixed(2)+')</td><td class="k">'+s.stdLightM.toFixed(2)+' ('+s.stdLightSD.toFixed(2)+')</td></tr>'+
+    '<tr><td>Experimental</td><td class="k">'+d.exp.length+'</td><td class="k">'+s.expToneM.toFixed(2)+' ('+s.expToneSD.toFixed(2)+')</td><td class="k">'+s.expLightM.toFixed(2)+' ('+s.expLightSD.toFixed(2)+')</td></tr></table>'+
+    '<div class="hint">'+srText(d.formula)+'. Two <i>t</i> tests: tone versus tone, light versus light.</div>';
+}
+function drawVBars(t,l){const box=$('vbars');if(!box)return;
+  box.innerHTML='<div class="meter"><div class="lab"><span>Tone (CS1) associative strength</span><span>'+(clamp(t,0,1)*100).toFixed(0)+'%</span></div>'+
+    '<div class="bar"><i class="fill-purple" style="width:'+clamp(t*100,0,100)+'%"></i></div></div>'+
+    '<div class="meter"><div class="lab"><span>Light (CS2) associative strength</span><span>'+(clamp(l,0,1)*100).toFixed(0)+'%</span></div>'+
+    '<div class="bar"><i class="fill-amber" style="width:'+clamp(l*100,0,100)+'%"></i></div></div>';}
+
+/* ================= EXPERIMENT 3: CONDITIONED TASTE AVERSION ================= */
+/* A 10-min free-access test by a vexil with no aversion runs about 10-12 ml in
+   Loy & Hall (2002); their pre-exposure means were 10.1-11.6 ml. */
+const CTA_BASE=11.0;
+function ctaBelong(cs,us){if(us==='none')return 0;
+  return cs==='sac'?(us==='ill'?1:.22):(us==='ill'?.18:1);}
+function ctaTau(us,mins){if(us==='none')return 0;
+  return us==='ill'?1/(1+Math.pow(Math.max(0,mins)/75,1.5)):Math.exp(-(clamp(mins,1,180)-1)/2.5);}
+/* Buzzer salience scales with the volume the student sets, calibrated so the old
+   fixed .65 constant is exactly reproduced at 75 dB (the default and, previously,
+   the only value). Saccharin's salience curve is unchanged. */
+function ctaAlpha(cs,conc,buzz){return cs==='sac'?.9*(1-Math.exp(-Math.max(0,conc)/.8)):.65*(clamp(buzz===undefined?75:buzz,50,90)/75);}
+function ctaLam(us,dose,mA){return us==='ill'?clamp(dose/100,0,1):us==='shock'?clamp(mA/.8,0,1):0;}
+function ctaSubject(gp){
+  /* alpha carries CS salience, belongingness and the CS-US delay; beta is the US rate. */
+  const alpha=ctaAlpha(gp.cs,gp.conc,gp.buzz)*ctaBelong(gp.cs,gp.us)*ctaTau(gp.us,gp.interval)*rnd(.8,1.2);
+  const lam=ctaLam(gp.us,gp.dose,gp.mA);
+  let V=0;for(let i=0;i<3;i++)V=rw(V,lam,alpha,.55);V=clamp(V,0,1);
+  let base=CTA_BASE;
+  if(gp.cs==='sac')base*=1-clamp((gp.conc-1.5)/3,0,.45);
+  if(gp.cs==='buzz')base*=.94;
+    /* rounded to the 0.5 ml the apparatus can actually resolve */
+  const raw=Math.max(0,gauss(base*(1-V*.92),.82));
+  return{ml:Math.round(raw/TUBE_STEP)*TUBE_STEP,V:+V.toFixed(3)};
+}
+function ctaGroups(){
+  const s=P.cta,G=[];
+  if(s.design===1){
+    [s.i1,s.i2,s.i3].forEach((iv,k)=>G.push({key:'G'+(k+1),label:'Saccharin &rarr; lithium chloride, '+iv+' min',
+      short:iv+' min',cs:'sac',us:'ill',conc:s.conc,dose:s.dose,mA:0,buzz:s.buzz,interval:iv}));
+    G.push({key:'G4',label:'Control: saccharin, no US',short:'control',cs:'sac',us:'none',conc:s.conc,dose:0,mA:0,buzz:s.buzz,interval:s.i1});}
+  else if(s.design===2){
+    G.push({key:'G1',label:'Buzzer &rarr; shock',short:'buzzer + shock',cs:'buzz',us:'shock',conc:0,dose:0,mA:s.mA,buzz:s.buzz,interval:s.ivm});
+    G.push({key:'G2',label:'Saccharin &rarr; shock',short:'taste + shock',cs:'sac',us:'shock',conc:s.conc,dose:0,mA:s.mA,buzz:s.buzz,interval:s.ivm});
+    G.push({key:'G3',label:'Control: buzzer, no shock',short:'control',cs:'buzz',us:'none',conc:0,dose:0,mA:0,buzz:s.buzz,interval:s.ivm});}
+  else{
+    G.push({key:'G1',label:'Saccharin &rarr; lithium chloride',short:'taste + lithium chloride',cs:'sac',us:'ill',conc:s.conc,dose:s.dose,mA:0,buzz:s.buzz,interval:s.ivm});
+    G.push({key:'G2',label:'Saccharin &rarr; shock',short:'taste + shock',cs:'sac',us:'shock',conc:s.conc,dose:0,mA:s.mA,buzz:s.buzz,interval:s.ivm});
+    G.push({key:'G3',label:'Buzzer &rarr; lithium chloride',short:'buzzer + lithium chloride',cs:'buzz',us:'ill',conc:0,dose:s.dose,mA:0,buzz:s.buzz,interval:s.ivm});
+    G.push({key:'G4',label:'Buzzer &rarr; shock',short:'buzzer + shock',cs:'buzz',us:'shock',conc:0,dose:0,mA:s.mA,buzz:s.buzz,interval:s.ivm});}
+  return G;}
+function ctaWarn(){
+  const s=P.cta,w=[];
+  if(s.design!==2&&s.dose<50)w.push('Your lithium chloride dose is below the recommended <b>50 mg/kg</b>. With only three trials, a weak US may produce no aversion at all.');
+  if(s.design!==1&&s.mA<.5)w.push('Your shock is below the recommended <b>0.5 mA</b>. With only three trials, a weak US may produce no aversion at all.');
+  if(s.conc>2)w.push('A saccharin concentration above <b>2%</b> tastes bitter to a '+sn()+' and suppresses drinking on its own, which confounds your CS with a US.');
+  if(s.design===2&&s.ivm>5)w.push('Shock is your US. It has to follow the CS almost immediately, so a <b>'+s.ivm+' min</b> interval will wipe out conditioning in both shock groups.');
+  if(s.design===3&&s.ivm>5)w.push('Two of your groups get shock. Shock has to follow the CS almost immediately, so a <b>'+s.ivm+' min</b> interval confounds CS type with US type.');
+  if(s.design===1&&Math.max(s.i1,s.i2,s.i3)-Math.min(s.i1,s.i2,s.i3)<20)w.push('Your three intervals are close together. Spread them out to show the delay gradient.');
+  return w;}
+function ctaDesignText(){
+  const G=ctaGroups(),n=P.cta.subj,w=ctaWarn();
+  let h='<b>Experiment '+P.cta.design+'</b> &middot; '+G.length+' groups of '+n+' '+snp()+', 3 conditioning trials each.';
+  G.forEach((gp,i)=>{h+='<br><b>Group '+(i+1)+'</b>: '+gp.label+
+    (gp.cs==='sac'?' &middot; '+gp.conc.toFixed(1)+'% saccharin':' &middot; buzzer, '+gp.buzz+' dB')+
+    (gp.us==='ill'?' &middot; '+gp.dose+' mg/kg LiCl':gp.us==='shock'?' &middot; '+gp.mA.toFixed(2)+' mA':' &middot; no US')+
+    (gp.us!=='none'?' &middot; '+gp.interval+' min interval':'');});
+  if(w.length)h+='<div class="hint" style="color:#9b2626;margin-top:7px;">&#9888; '+w.join('<br>&#9888; ')+'</div>';
+  return h;}
+function ctaPredQ(){
+  const d=P.cta.design;
+  if(d===1)return{q:'Which group will drink the least saccharin on the test?',
+    o:[['S','The shortest interval'],['L','The longest interval'],['N','No difference among the groups']]};
+  if(d===2)return{q:'Which CS will produce the stronger aversion when shock is the US?',
+    o:[['B','The buzzer'],['S','The saccharin taste'],['N','No difference']]};
+  return{q:'Will the effect of the CS depend on which US is used?',
+    o:[['Y','Yes: each CS works with one US and not the other'],['N','No: one CS is better with both USs']]};}
+/* The first vexil of a group is watched through all three conditioning trials.
+   Later vexils get the identical treatment summarised, then run the test.
+   Not every vexil needs its tube read by hand: at least 20% of a group's
+   subjects (rounded up, and never fewer than one) are sampled for a hand
+   reading, spread evenly across the run order; the rest are logged straight
+   from the apparatus, the way a lab spot-checks a fraction of its data for
+   agreement rather than re-measuring every case by hand. */
+function ctaReadCount(n){return Math.max(1,Math.ceil(n*.2));}
+function ctaNeedsRead(idx,n){
+  const need=ctaReadCount(n),chunk=Math.ceil(n/need);
+  return (idx-1)%chunk===0;}
+function ctaTimeline(gp,full){
+  const seq=[],wait=.6+.9*Math.min(1,gp.interval/60);
+  if(full){for(let k=1;k<=3;k++){seq.push({p:'cs',d:1.0,k});seq.push({p:'wait',d:wait,k});
+    seq.push({p:gp.us==='none'?'nous':'us',d:gp.us==='none'?.6:.9,k});seq.push({p:'gap',d:.45,k});}}
+  else seq.push({p:'condensed',d:1.6,k:3});
+  seq.push({p:'test',d:4.2,k:0});seq.push({p:'read',d:0,k:0});
+  return seq;}
+function resetCta(){
+  const G=ctaGroups();
+  E.cta={stage:'design',groups:G,data:G.map(()=>[]),sread:G.map(()=>[]),pred:null,run:null,tries:0,gi:0};
+  E.last=null;clearChart();$('tableWrap').innerHTML='';cue('');setSteps(1);setDots(G.length,0);setPhase('design');
+  const r=$('bRun');if(r){r.disabled=true;r.textContent='Commit a prediction first';}
+  buildTask();
+  say('Set your parameters, then commit to a prediction before you collect any data.','');}
+function ctaCommitPred(p){
+  const C=E.cta;C.pred=p;setSteps(3);setDots(C.groups.length,0);
+  const r=$('bRun');r.disabled=false;r.textContent='Run '+SN()+' 1 of Group 1';
+  say('Hypothesis recorded. Now run the '+snp()+' one at a time, group by group.','');
+  cue('watch','Press <b>Run '+SN()+' 1 of Group 1</b>. You will watch all three conditioning trials and the test. At least 20% of each group is sampled for a hand reading of the tube; the rest are logged automatically.');
+  buildTask();}
+function ctaStartRat(){
+  const C=E.cta,gi=C.gi,gp=C.groups[gi],idx=C.data[gi].length+1,n=P.cta.subj;
+  const first=(idx===1),sub=ctaSubject(gp),needRead=ctaNeedsRead(idx,n);
+  /* Every vexil runs, but only the sampled fraction (at least 20% of the group)
+     is read off the tube by the student; the rest are auto-logged. */
+  C.run={gi,idx,seq:ctaTimeline(gp,first),si:0,t:0,ml:sub.ml,V:sub.V,simMin:0,level:TUBE_START,
+    needRead,done:false,trial:first?1:3};
+  C.stage='rat1';C.tries=0;
+  setSteps(3);$('bRun').disabled=true;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+idx+', Group '+(gi+1)+'</b>';
+  if(first){setPhase('trial 1 of 3');$('tTrial').innerHTML='Trial <b>1 of 3</b>';
+    cue('watch','<b>Group '+(gi+1)+': '+gp.label+'.</b> Three conditioning trials, then the test. Watch what the '+sn()+' is given and when.');
+    say('Conditioning trial 1. The CS is presented while the '+sn()+' drinks.','');}
+  else{setPhase('conditioning');$('tTrial').innerHTML='Trial <b>1&ndash;3</b>';
+    cue('watch','<b>'+SN()+' '+idx+' of Group '+(gi+1)+'.</b> Same three conditioning trials as the rest of this group, then the test'+
+      (needRead?', which you will read off the tube.':'.'));
+    say(''+SN()+' '+idx+' receives the identical three conditioning trials'+(needRead?'':', logged automatically by the apparatus for this subject.')+'.','');}
+  buildTask();}
+function ctaTick(dt){
+  const C=E.cta;if(!C||!C.run||C.run.done)return;const R=C.run,gp=C.groups[R.gi],st=R.seq[R.si];
+  if(!st){R.done=true;return;}
+  R.t+=dt;
+  if(st.p==='wait')R.simMin=1+(gp.interval-1)*clamp(R.t/st.d,0,1);
+  else if(st.p==='cs')R.simMin=clamp(R.t/st.d,0,1);
+  if(st.p==='test')R.level=TUBE_START-R.ml*clamp(R.t/st.d,0,1);
+  if(st.p==='cs'&&gp.cs==='buzz'&&R.t<.05)csOnSound('buzz');
+  if(R.t>=st.d){
+    if(st.p==='cs'&&gp.cs==='buzz')csOffSound();
+    if(st.p==='us'){snd(gp.us==='shock'?'shock':'drop');E.flash[gp.us==='shock'?'shock':'us']=1;}
+    R.si++;R.t=0;
+    const nx=R.seq[R.si];
+    if(!nx){R.done=true;return;}
+    R.trial=nx.k||R.trial;
+    if(nx.p==='cs'){setPhase('trial '+nx.k+' of 3');$('tTrial').innerHTML='Trial <b>'+nx.k+' of 3</b>';
+      say('Conditioning trial '+nx.k+'. The CS is presented while the '+sn()+' drinks.','');}
+    else if(nx.p==='wait')say('The CS is over. '+gp.interval+' minutes pass before the US.','');
+    else if(nx.p==='us'){say(gp.us==='ill'?'Lithium chloride injection. The '+sn()+' becomes ill.':'Shock delivered.','');}
+    else if(nx.p==='nous')say('No US is delivered to this control group.','');
+    else if(nx.p==='condensed')say('Three conditioning trials completed, identical to the rest of this group.','');
+    else if(nx.p==='test'){setPhase('test');$('tTrial').innerHTML='Trial <b>test</b>';
+      csOffSound();
+      if(R.needRead){cue('count','<b>Test.</b> The CS is presented with no US. Watch the level in the drinking tube fall.');
+        say('The tube started at '+TUBE_START.toFixed(1)+' ml. Read the level when the '+sn()+' stops.','');}
+      else{cue('watch','<b>Test.</b> The CS is presented with no US. This '+sn()+' was not sampled for a hand reading, so the apparatus logs the level automatically.');
+        say('The tube started at '+TUBE_START.toFixed(1)+' ml. Watch the level fall; the apparatus records the final reading for you.','');}}
+    else if(nx.p==='read'){R.done=true;if(R.needRead)ctaEndRat();else ctaAutoRecord();return;}
+    buildTask();}}
+function ctaEndRat(){
+  const C=E.cta,R=C.run;csOffSound();setPhase('record');C.stage='reading';
+  cue('rec','<b>Test complete.</b> Read the drinking tube and enter the final level to the nearest 0.5 ml.');
+  say('The tube started at '+TUBE_START.toFixed(1)+' ml. Enter the level you read, and the apparatus will work out consumption.','');
+  buildTask();}
+function ctaAutoRecord(){
+  const C=E.cta,R=C.run,level=+(TUBE_START-R.ml).toFixed(1),consumption=+R.ml.toFixed(1);
+  csOffSound();
+  C.sread[R.gi].push({rat:R.idx,reading:level,consumption,apparatus:R.ml,auto:true});
+  ctaRecord(R.gi,{ml:R.ml,V:R.V});C.run=null;
+  say('Logged automatically: this '+sn()+' drank <b>'+consumption.toFixed(1)+' ml</b>. (Not sampled for a hand reading.)','done');}
+function ctaCheckRead(){
+  const C=E.cta,R=C.run;if(!R)return;
+  const v=parseFloat($('inRead').value);
+  if(isNaN(v)){say('Enter the level you read on the tube first.','bad');return;}
+  const truth=TUBE_START-R.ml;C.tries++;
+  if(Math.abs(v-truth)>.35){
+    if(C.tries>=3){say('The tube reads <b>'+truth.toFixed(1)+' ml</b>. Enter that value and continue.','bad');}
+    else say('That does not match the tube. Read the meniscus against the scale to the nearest <b>0.5 ml</b> and try again. Attempt '+C.tries+' of 3.','bad');
+    buildTask();return;}
+  C.sread[R.gi].push({rat:R.idx,reading:+v.toFixed(1),consumption:+(TUBE_START-v).toFixed(1),apparatus:R.ml});
+  ctaRecord(R.gi,{ml:R.ml,V:R.V});C.run=null;
+  say('Recorded. You read '+v.toFixed(1)+' ml left, so this '+sn()+' drank <b>'+(TUBE_START-v).toFixed(1)+' ml</b>. The apparatus logged '+R.ml.toFixed(1)+' ml.','done');}
+function ctaRecord(gi,sub){
+  const C=E.cta,n=P.cta.subj;
+  C.data[gi].push(sub.ml);
+  const done=C.data[gi].length;
+  C.stage='running';setSteps(4);setDots(C.groups.length,gi+(done>=n?1:0));
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+done+', Group '+(gi+1)+'</b>';
+  cue('rec','Group '+(gi+1)+', '+SN()+' '+done+' drank <b>'+sub.ml.toFixed(1)+' ml</b>.');
+  ctaLive();
+  const r=$('bRun');r.disabled=false;
+  if(done<n){r.textContent='Run '+SN()+' '+(done+1)+' of Group '+(gi+1);
+    if(C.stage!=='reading')say('Group '+(gi+1)+': '+done+' of '+n+' '+snp()+' complete.','');}
+  else if(gi<C.groups.length-1){C.gi=gi+1;r.textContent='Run '+SN()+' 1 of Group '+(gi+2);
+    say('Group '+(gi+1)+' complete, M = <b>'+mean(C.data[gi]).toFixed(2)+' ml</b>. Now start Group '+(gi+2)+'.','done');}
+  else{finishCta();return;}
+  buildTask();}
+function finishCta(){
+  const C=E.cta,G=C.groups;
+  const stats=G.map((gp,i)=>({label:gp.label,short:gp.short,vals:C.data[i],M:mean(C.data[i]),SD:sd(C.data[i])}));
+  E.last={type:'cta',design:P.cta.design,params:{...P.cta},groups:G.map(g=>({...g})),stats,pred:C.pred,
+    studentReadings:C.sread.map(a=>a.slice())};
+  drawMultiBars(stats,'Consumption on the test (ml)');
+  buildCtaTable();setPhase('complete');setSteps(5);setDots(G.length,G.length);
+  $('bRun').disabled=false;$('bRun').textContent='Run again';
+  const lo=stats.reduce((a,b)=>a.M<b.M?a:b),hi=stats.reduce((a,b)=>a.M>b.M?a:b);
+  cue('rec','<b>All groups complete.</b> Export the CSV for your <i>t</i> tests and your table or figure.');
+  say('Strongest aversion: <b>'+hi2(lo.label)+'</b> at M = '+lo.M.toFixed(2)+' ml. Weakest: <b>'+hi2(hi.label)+'</b> at M = '+hi.M.toFixed(2)+' ml.','done');
+  buildTask();}
+function hi2(s){return s.replace(/&rarr;/g,'→');}
+function buildCtaTable(){
+  const d=E.last;if(!d||d.type!=='cta')return;
+  let h='<table><tr><th>Group</th><th>n</th><th>M (ml)</th><th>SD</th></tr>';
+  d.stats.forEach((g,i)=>h+='<tr><td>'+(i+1)+'. '+g.label+'</td><td class="k">'+g.vals.length+'</td><td class="k">'+g.M.toFixed(2)+'</td><td class="k">'+g.SD.toFixed(2)+'</td></tr>');
+  h+='</table><div class="hint">Lower consumption means a stronger conditioned taste aversion. Export for the per-'+sn()+' values your <i>t</i> tests need.</div>';
+  $('tableWrap').innerHTML=h;}
+
+/* ================= EXPERIMENT 6: PREEXPOSURE AND LEARNED IRRELEVANCE ================= */
+const PX_ALPHA=.70,PX_BETA=.55,PX_ACTX=.09;
+function pxLam(mA){return clamp(mA/2,0,1);}
+function pxPhase1(cond,n,s1){
+  let aMult=1,Vc=0;const lam1=pxLam(s1);
+  /* Shock-alone trials condition the CONTEXT, by the same Rescorla-Wagner rule. */
+  const ctx=()=>{let v=0;for(let i=0;i<n;i++)v=rw(v,lam1,PX_ACTX,PX_BETA);return v;};
+  /* Rescorla-Wagner holds alpha constant and so cannot produce latent inhibition.
+     CS preexposure and learned irrelevance therefore also reduce the associability
+     of the preexposed tone (the Mackintosh / Pearce-Hall attentional correction).
+     US preexposure needs no such correction: it is pure Rescorla-Wagner. */
+  if(cond==='cs')aMult=.22+.78*Math.exp(-n/7);
+  else if(cond==='us')Vc=ctx();
+  else if(cond==='li'){aMult=.18+.82*Math.exp(-n/6);Vc=ctx();}
+  return{aMult,Vc};}
+function pxSubject(group){
+  const s=P.preexp,lr=rnd(.82,1.18);
+  const p1=group==='exp'?pxPhase1(s.effect,s.p1,s.s1):{aMult:1,Vc:0};
+  let aT=PX_ALPHA*lr*p1.aMult,Vc=p1.Vc,Vt=0;const lam2=pxLam(s.s2);
+  /* Phase 2: the tone is never alone, the chamber context is always present too,
+     so both update against the summed strength. Context that already predicts
+     shock therefore competes with the tone. That is the Rescorla-Wagner account
+     of the US preexposure effect, with no extra machinery. */
+  for(let i=0;i<s.p2;i++){const sum=Vt+Vc;
+    Vt=Math.max(0,rw(Vt,lam2,aT,PX_BETA,sum));
+    Vc=Math.max(0,rw(Vc,lam2,PX_ACTX,PX_BETA,sum));}
+  const supp=clamp(Vt/.5,0,.95);
+  return{Vt,Vc,supp,...pxTest(supp)};}
+function pxTest(supp){
+  const A=Math.max(2,Math.round(gauss(16,2.6)));
+  const B=Math.max(0,Math.round(A*(1-supp)+gauss(0,1.1)));
+  return{A,B,SR:srCalc(A,B,P.preexp.formula)};}
+function pxEffectName(){return{cs:'CS preexposure',us:'US preexposure',li:'learned irrelevance'}[P.preexp.effect];}
+function pxPhase1Desc(){const s=P.preexp;
+  return{cs:s.p1+' presentations of the <b>tone alone</b>, no shock',
+    us:s.p1+' presentations of the <b>shock alone</b> at '+s.s1.toFixed(1)+' mA, no tone',
+    li:s.p1+' tone presentations and '+s.p1+' shocks at '+s.s1.toFixed(1)+' mA, <b>explicitly unpaired</b>'}[s.effect];}
+function pxWarn(){const s=P.preexp,w=[];
+  if(s.p1<15)w.push('Only <b>'+s.p1+'</b> Phase 1 trials. Phase 1 is what separates your groups, so use a high number. Fifteen or more works well.');
+  if(s.p2>5)w.push('<b>'+s.p2+'</b> Phase 2 trials is a lot. These effects slow learning but do not prevent it, so the group difference will disappear before the test.');
+  if(s.s2>=2&&s.p2>=3)w.push('A Phase 2 shock of <b>'+s.s2.toFixed(1)+' mA</b> across '+s.p2+' trials conditions both groups almost completely. Lower the Phase 2 shock or cut the Phase 2 trials.');
+  if(s.s2<.5)w.push('Phase 2 shock below <b>0.5 mA</b> will produce weak suppression in both groups and nothing to compare.');
+  if(s.effect!=='cs'&&s.s1<.5)w.push('Phase 1 shock below <b>0.5 mA</b> gives the context very little to learn, so the effect will be small.');
+  return w;}
+function pxDesignText(){const s=P.preexp,w=pxWarn();
+  let h='<b>'+pxEffectName()+'</b> &middot; two groups of '+s.subj+' '+snp()+', tone fixed at 80 dB.'+
+    '<br><b>Experimental &middot; Phase 1</b>: '+pxPhase1Desc()+
+    '<br><b>Control &middot; Phase 1</b>: nothing'+
+    '<br><b>Both &middot; Phase 2</b>: '+s.p2+' tone &rarr; shock pairings at '+s.s2.toFixed(1)+' mA'+
+    '<br><b>Both &middot; Test</b>: tone alone, conditioned suppression';
+  if(w.length)h+='<div class="hint" style="color:#9b2626;margin-top:7px;">&#9888; '+w.join('<br>&#9888; ')+'</div>';
+  return h;}
+function resetPx(){
+  E.px={stage:'design',group:'exp',trial:0,t:0,running:false,csTone:false,pred:null,
+    p1done:false,test:null,exp:[],ctrl:[],hand:{},tries:0};
+  E.last=null;clearChart();$('tableWrap').innerHTML='';cue('');setSteps(0);setDots(7,0);setPhase('design');
+  const r=$('bRun');if(r){r.disabled=false;r.textContent='Condition '+SN()+' 1 (experimental): run Phase 1';}
+  buildTask();
+  say('Choose the effect you were assigned, set the trials and shock for each phase, then condition the first rat.','');}
+function pxRunPhase(n){
+  const X=E.px,s=P.preexp;
+  X.phaseN=n;X.total=n===1?s.p1:s.p2;X.trial=0;X.t=0;X.running=true;X.csTone=false;
+  setPhase('phase '+n);setSteps(n===1?1:3);setDots(7,n===1?1:3);
+  $('bRun').disabled=true;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' 1, '+(X.group==='ctrl'?'control':'experimental')+'</b>';
+  $('tTrial').innerHTML='Trial <b>0 of '+X.total+'</b>';
+  if(n===1)cue('watch','<b>Phase 1, experimental group.</b> '+pxPhase1Desc().replace(/<\/?b>/g,'')+'.');
+  else cue('watch','<b>Phase 2.</b> Tone followed by shock, '+s.p2+' trials. Both groups get exactly this.');
+  say('Running '+X.total+' trials.','');
+  buildTask();}
+function pxTick(dt){
+  const X=E.px;if(!X||!X.running)return;X.t+=dt;
+  /* Phase 1 is long and repetitive, so pace it faster than the Phase 2 pairings */
+  if(X.t<(X.phaseN===1?.75:1.3))return;
+  X.t=0;X.trial++;
+  const s=P.preexp,eff=s.effect,p1=X.phaseN===1,ctrl=X.group==='ctrl';
+  const toneNow=!p1||ctrl?true:(eff==='cs'||(eff==='li'&&X.trial%2===1));
+  const shockNow=!p1||ctrl?true:(eff==='us'||(eff==='li'&&X.trial%2===0));
+  if(toneNow){X.csTone=true;csOnSound('tone');}
+  setTimeout(()=>{if(shockNow){snd('shock');E.flash.shock=.5;}csOffSound();X.csTone=false;},650);
+  $('tTrial').innerHTML='Trial <b>'+X.trial+' of '+X.total+'</b>';
+  if(X.trial>=X.total){X.running=false;$('bRun').disabled=false;
+    if(X.phaseN===1){X.stage='predict';setSteps(2);setDots(7,2);
+      $('bRun').textContent='Run Phase 2';
+      cue('watch','<b>Phase 1 complete.</b> The control group has had none of this.');
+      say('Before Phase 2, predict how this '+sn()+' will compare with a control rat.','done');}
+    else{X.stage='test';$('bRun').textContent=X.group==='exp'?'Test the experimental '+sn()+' with the tone':'Test the control '+sn()+' with the tone';
+      setSteps(X.group==='exp'?4:5);setDots(7,X.group==='exp'?4:5);
+      cue('watch','<b>Phase 2 complete.</b> Now test the tone alone while the '+sn()+' lever presses.');
+      say('No shock is delivered during the test. You count the presses.','done');}
+    buildTask();}}
+function pxStartTest(){
+  const X=E.px,sub=pxSubject(X.group);
+  X.hand[X.group]=sub;
+  /* The test ends with the CS. Run-on time would show the subject pressing
+     after the UI says counting is done, which reads as uncounted data. */
+  X.test={t:0,phase:'silent',rec:[],cum:0,nextPress:0,studentA:0,studentB:0,appA:sub.A,appB:sub.B,
+    supp:sub.supp,sub,done:false,silentEnd:16,csEnd:32,total:32,which:'tone'};
+  X.stage='testing';X.tries=0;
+  setPhase('test: tone');$('bRun').disabled=true;
+  $('tSubj').innerHTML='Subject <b>'+SN()+' 1, '+(X.group==='ctrl'?'control':'experimental')+'</b>';
+  cue('watch','<b>Tone test, silent period.</b> Count every lever press with the grey button.');
+  say('Count presses in the silent period, then switch to the purple button when the tone starts.','');
+  buildTask();}
+function pxTestTick(dt){
+  const X=E.px;if(!X||!X.test||X.test.done)return;const T=X.test;
+  T.t+=dt;
+  if(T.phase==='silent'&&T.t>=T.silentEnd){T.phase='cs';csOnSound('tone');
+    setPhase('tone on');cue('count','<b>Tone on.</b> Count with the purple button.');buildTask();}
+  if(T.t>=T.total){T.phase='after';T.done=true;csOffSound();setPhase('compute');
+    cue('rec','<b>Test complete.</b> You counted A = '+T.studentA+' and B = '+T.studentB+'. Compute the suppression ratio.');
+    say('Use the formula shown in the parameters panel.','');buildTask();return;}
+  const rate=T.phase==='cs'?(.85*(1-T.supp)+.02):.85;
+  if(T.t>=T.nextPress){T.cum++;T.rec.push({t:T.t,c:T.cum,cs:T.phase==='cs'});
+    if(T.phase==='silent')T.appA++;else if(T.phase==='cs')T.appB++;
+    snd('press');E.flash.press=1;fearPress();T.nextPress=T.t+rnd(.7,1.3)/Math.max(.08,rate);}
+  drawPxTestLive();}
+function pxTallyPress(which){
+  const X=E.px;if(!X||!X.test||X.test.done)return;const T=X.test;
+  if(which==='A'&&T.phase==='silent'){T.studentA++;const n=$('tA');if(n)n.textContent=T.studentA;}
+  if(which==='B'&&T.phase==='cs'){T.studentB++;const n=$('tB');if(n)n.textContent=T.studentB;}}
+function pxCheckSR(){
+  const X=E.px,T=X.test;if(!T||!T.done)return;
+  const v=parseFloat($('inSR').value);
+  if(isNaN(v)){say('Enter your computed ratio first.','bad');return;}
+  const yours=srCalc(T.studentA,T.studentB,P.preexp.formula);
+  if(Math.abs(v-yours)>.03){say('From A = '+T.studentA+' and B = '+T.studentB+', the formula gives <b>'+yours.toFixed(2)+'</b>. Check your arithmetic.','bad');return;}
+  const sub=T.sub;sub.studentSR=v;
+  if(X.group==='exp'){X.exp.push(sub);X.group='ctrl';X.stage='ctrlPhase2';
+    setSteps(5);setDots(7,5);$('bRun').disabled=false;
+    $('bRun').textContent='Run '+SN()+' 1 of the control group (Phase 2 only)';
+    cue('rec','<b>Experimental '+SN()+' 1 recorded.</b> Tone SR '+sub.SR.toFixed(2)+'. Now run a control '+sn()+', which gets no Phase 1.');
+    say('The control '+sn()+' goes straight to Phase 2. Everything after Phase 1 is identical.','done');}
+  else{X.ctrl.push(sub);X.stage='running';X.group='ctrl';
+    setSteps(6);setDots(7,6);$('bRun').disabled=false;
+    $('bRun').textContent='Run '+SN()+' 2 of the control group';
+    cue('rec','<b>Control '+SN()+' 1 recorded.</b> Tone SR '+sub.SR.toFixed(2)+'. Compare it with the experimental '+sn()+', then advance the rest.');
+    say('Experimental '+SN()+' 1 SR '+X.exp[0].SR.toFixed(2)+' versus control '+SN()+' 1 SR '+sub.SR.toFixed(2)+'.','done');}
+  buildTask();}
+function pxRunNextRat(){
+  const X=E.px,s=P.preexp,sub=pxSubject(X.group);
+  if(X.group==='ctrl')X.ctrl.push(sub);else X.exp.push(sub);
+  snd('press');
+  const arr=X.group==='ctrl'?X.ctrl:X.exp,done=arr.length,gname=X.group==='ctrl'?'control':'experimental';
+  $('tSubj').innerHTML='Subject <b>'+SN()+' '+done+', '+gname+' group</b>';
+  cue('rec',''+SN()+' '+done+' ('+gname+'): A = '+sub.A+', B = '+sub.B+', tone SR <b>'+sub.SR.toFixed(2)+'</b>');
+  pxLive();buildTask();
+  if(done<s.subj){$('bRun').textContent='Run '+SN()+' '+(done+1)+' of the '+gname+' group';
+    say(gname.charAt(0).toUpperCase()+gname.slice(1)+' group: '+done+' of '+s.subj+' '+snp()+' complete.','');}
+  else if(X.group==='ctrl'){X.group='exp';$('bRun').textContent='Run '+SN()+' '+(X.exp.length+1)+' of the experimental group';
+    say('Control group complete. Now finish the experimental group.','done');}
+  else finishPx();}
+function pxRunRest(){
+  const X=E.px,s=P.preexp;
+  while((X.group==='ctrl'?X.ctrl:X.exp).length<s.subj-1)
+    (X.group==='ctrl'?X.ctrl:X.exp).push(pxSubject(X.group));
+  pxRunNextRat();}
+function finishPx(){
+  const X=E.px,s=P.preexp;
+  const c=X.ctrl.map(r=>r.SR),x=X.exp.map(r=>r.SR);
+  E.last={type:'preexp',effect:s.effect,effectName:pxEffectName(),params:{...s},formula:s.formula,
+    ctrl:X.ctrl,exp:X.exp,pred:X.pred,
+    stats:{cM:mean(c),cSD:sd(c),xM:mean(x),xSD:sd(x)}};
+  drawMultiBars([{label:'Control',short:'control',vals:c,M:mean(c),SD:sd(c)},
+    {label:'Experimental ('+pxEffectName()+')',short:'experimental',vals:x,M:mean(x),SD:sd(x)}],'Suppression ratio to the tone');
+  buildPxTable();setPhase('complete');setSteps(7);setDots(7,7);
+  $('bRun').disabled=false;$('bRun').textContent='Run again';
+  const st=E.last.stats,less=st.xM>st.cM;   /* higher SR = less fear learned */
+  cue('rec','<b>Both groups complete.</b> Export the CSV for your <i>t</i> test.');
+  say('Control M = <b>'+st.cM.toFixed(2)+'</b> (SD '+st.cSD.toFixed(2)+'), experimental M = <b>'+st.xM.toFixed(2)+'</b> (SD '+st.xSD.toFixed(2)+'). '+
+    (less?'The experimental group learned <b>less</b> about the tone, which is the '+pxEffectName()+' effect.'
+        :'The experimental group did <b>not</b> learn less about the tone. Look at your Phase 1 and Phase 2 trial numbers.'),less?'done':'bad');
+  buildTask();}
+function buildPxTable(){
+  const d=E.last;if(!d||d.type!=='preexp')return;const s=d.stats;
+  $('tableWrap').innerHTML='<table><tr><th>Group</th><th>n</th><th>M</th><th>SD</th></tr>'+
+    '<tr><td>Control (no Phase 1)</td><td class="k">'+d.ctrl.length+'</td><td class="k">'+s.cM.toFixed(3)+'</td><td class="k">'+s.cSD.toFixed(3)+'</td></tr>'+
+    '<tr><td>Experimental ('+d.effectName+')</td><td class="k">'+d.exp.length+'</td><td class="k">'+s.xM.toFixed(3)+'</td><td class="k">'+s.xSD.toFixed(3)+'</td></tr></table>'+
+    '<div class="hint">'+srText(d.formula)+'</div>';}
+
+/* ---------- live data sheet ----------
+   The data sheet used to stay empty until the very last subject, so students had
+   nothing to read while collecting. These fill it in as each subject is run. */
+function liveTable(head,rows,note){
+  let h='<table><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+  rows.forEach(r=>{h+='<tr>'+r.map((c,i)=>'<td'+(i?' class="k"':'')+'>'+c+'</td>').join('')+'</tr>';});
+  $('tableWrap').innerHTML=h+'</table>'+(note?'<div class="hint">'+note+'</div>':'');}
+function intLive(){
+  const I=E.int;if(!I)return;const v=intValues();
+  const chip=a=>a.length?a.map((x,i)=>'<span>'+(i+1)+': '+x.toFixed(1)+'</span>').join(''):'<span>&mdash;</span>';
+  $('tableWrap').innerHTML=
+    '<div style="font-size:12px;font-weight:600;">Group A ('+v.a+v.u+'), n = '+I.A.length+'</div>'+
+    '<div class="vals">'+chip(I.A)+'</div>'+
+    '<div style="font-size:12px;font-weight:600;margin-top:10px;">Group B ('+v.b+v.u+'), n = '+I.B.length+'</div>'+
+    '<div class="vals">'+chip(I.B)+'</div>'+
+    '<div class="hint" style="margin-top:8px;">Running individual scores, drops on the final acquisition trial. Compute the mean and SD yourself once both groups are complete.</div>';}
+function ctaLive(){
+  const C=E.cta;if(!C)return;
+  liveTable(['Group','n so far','M (ml)','SD'],
+    C.groups.map((gp,i)=>{const a=C.data[i];
+      return [(i+1)+'. '+gp.short,a.length,a.length?mean(a).toFixed(2):'&mdash;',a.length>1?sd(a).toFixed(2):'&mdash;'];}),
+    'Running totals. Lower consumption means a stronger aversion.');}
+function pxLive(){
+  const X=E.px;if(!X)return;
+  const g=(a,lab)=>{const s=a.map(r=>r.SR);
+    return [lab,s.length,s.length?mean(s).toFixed(3):'&mdash;',s.length>1?sd(s).toFixed(3):'&mdash;'];};
+  liveTable(['Group','n so far','M','SD'],
+    [g(X.ctrl,'Control'),g(X.exp,'Experimental')],
+    'Running totals. '+srText(P.preexp.formula));}
+function blkLive(){
+  const B=E.blk;if(!B)return;
+  const g=(arr,lab)=>{const t=arr.map(r=>r.tone.SR),l=arr.map(r=>r.light.SR);
+    return [lab,arr.length,t.length?mean(t).toFixed(3):'&mdash;',l.length?mean(l).toFixed(3):'&mdash;'];};
+  liveTable(['Group','n so far','Tone M','Light M'],
+    [g(B.std,'Standard'),g(B.exp,'Experimental')],
+    'Running totals. '+srText());}
+function cerLive(){
+  const X=E.cerX;if(!X)return;const v=cerVals();
+  const g=(a,lab)=>{const s=a.filter(r=>r&&r.SR!==undefined).map(r=>r.SR);
+    return [lab,s.length,s.length?mean(s).toFixed(3):'&mdash;',s.length>1?sd(s).toFixed(3):'&mdash;'];};
+  liveTable(['Group','n so far','M','SD'],
+    [g(X.A,'A ('+v.a+v.u+')'),g(X.B,'B ('+v.b+v.u+')')],
+    'Running totals. '+srText(P.cer.formula));}
+
+/* ---------- task panel ---------- */
+function buildTask(){
+  const e=E.exp,ta=$('taskArea');
+  if(e==='acq'){
+    const T=E.trial,active=T&&T.measuring&&!T.ended;
+    let h='<button class="tally" id="bTally"'+(active?'':' disabled')+'>Tap once per drop<b id="tallyN">'+(T?T.student:0)+'</b></button>';
+    if(T&&T.measuring&&T.ended&&!T.recorded)h+='<button class="recbtn" id="bRec">Record '+T.student+' and continue</button>';
+    h+='<div class="hint">Live only during measurement trials. The space bar works too.</div>';
+    ta.innerHTML=h;
+    const b=$('bTally');if(b)b.onclick=tallyDrop;
+    const r=$('bRec');if(r)r.onclick=recordTrial;return;}
+  if(e==='intensity'){
+    const I=E.int,v=intValues();if(!I){ta.innerHTML='';return;}
+    let h='';
+    if(!I.pred){h='<div style="font-size:13px;font-weight:600;margin-bottom:6px;">Which group will show the stronger CR?</div>'+
+      '<div class="choicebtns"><button class="cb" data-p="A">Group A<br><span style="font-weight:400;color:#5c6b7a;">'+v.a+v.u+'</span></button>'+
+      '<button class="cb" data-p="B">Group B<br><span style="font-weight:400;color:#5c6b7a;">'+v.b+v.u+'</span></button></div>'+
+      '<button class="cb" data-p="N" style="width:100%;margin-top:8px;">No difference</button>';}
+    else{h='<div class="hint" style="margin:0 0 6px;">Hypothesis: <b>'+(I.pred==='A'?'Group A stronger':I.pred==='B'?'Group B stronger':'no difference')+'</b></div>';
+      if(I.A.length)h+='<div style="font-size:12px;font-weight:600;">Group A final-trial drops</div><div class="vals">'+
+        I.A.map((x,i)=>'<span>'+(i+1)+': '+x.toFixed(1)+'</span>').join('')+'</div>';
+      if(I.B.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Group B final-trial drops</div><div class="vals">'+
+        I.B.map((x,i)=>'<span>'+(i+1)+': '+x.toFixed(1)+'</span>').join('')+'</div>';}
+    ta.innerHTML=h;ta.querySelectorAll('.cb').forEach(b=>b.onclick=()=>commitPred(b.dataset.p));return;}
+  if(e==='cer'){
+    const X=E.cerX;if(!X){ta.innerHTML='';return;}
+    if(X.stage==='observing'&&X.obs&&!X.obs.done){const O=X.obs;
+      ta.innerHTML='<button class="tally slate" id="bTA"'+(O.phase==='silent'?'':' disabled')+'>Silent period presses (A)<b id="tA">'+O.studentA+'</b></button>'+
+        '<button class="tally" id="bTB"'+(O.phase==='buzz'?'':' disabled')+'>Buzzer period presses (B)<b id="tB">'+O.studentB+'</b></button>'+
+        '<div class="hint">Only the active period accepts taps.</div>';
+      $('bTA').onclick=()=>tallyPress('A');$('bTB').onclick=()=>tallyPress('B');return;}
+    if(X.obs&&X.obs.done&&X.stage==='observing'){const O=X.obs;
+      ta.innerHTML='<div class="formulabox">'+srText(P.cer.formula)+'</div>'+
+        '<div class="row2"><div class="ctrl"><label>Your A</label><input type="number" value="'+O.studentA+'" disabled></div>'+
+        '<div class="ctrl"><label>Your B</label><input type="number" value="'+O.studentB+'" disabled></div></div>'+
+        '<div class="ctrl"><label>Your suppression ratio</label><input type="number" step="0.01" id="inSR" placeholder="compute it"></div>'+
+        '<button class="runbtn" id="bCheckSR">Check my ratio</button>';
+      $('bCheckSR').onclick=checkCerSR;return;}
+    let h='';
+    if(X.A.length)h+='<div style="font-size:12px;font-weight:600;">Group A ratios</div><div class="vals">'+
+      X.A.map((r,i)=>'<span>'+(i+1)+': '+r.SR.toFixed(2)+'</span>').join('')+'</div>';
+    if(X.B.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Group B ratios</div><div class="vals">'+
+      X.B.map((r,i)=>'<span>'+(i+1)+': '+r.SR.toFixed(2)+'</span>').join('')+'</div>';
+    if(!h)h='<div class="formulabox">'+srText(P.cer.formula)+'</div><div class="hint">Set your design, then observe '+SN()+' 1.</div>';
+    ta.innerHTML=h;return;}
+  if(e==='cta'){
+    const C=E.cta;if(!C){ta.innerHTML='';return;}
+    let h='';
+    if(!C.pred){const pq=ctaPredQ();
+      h='<div style="font-size:13px;font-weight:600;margin-bottom:6px;">'+pq.q+'</div><div class="choicebtns" style="grid-template-columns:1fr;">'+
+        pq.o.map(o=>'<button class="cb" data-p="'+o[0]+'">'+o[1]+'</button>').join('')+'</div>';
+      ta.innerHTML=h;ta.querySelectorAll('.cb').forEach(b=>b.onclick=()=>ctaCommitPred(b.dataset.p));return;}
+    if(C.stage==='reading'&&C.run){
+      h='<div class="formulabox">The tube held <b>'+TUBE_START.toFixed(1)+' ml</b> at the start of the test. Read the level the fluid stopped at.</div>'+
+        '<div class="ctrl"><label>Final tube reading (ml, to the nearest 0.5)</label><input type="number" step="0.5" id="inRead" placeholder="read the meniscus"></div>'+
+        '<button class="runbtn" id="bCheckRead">Record this reading</button>'+
+        '<div class="hint">Consumption = '+TUBE_START.toFixed(1)+' minus your reading. That is the dependent variable.</div>';
+      ta.innerHTML=h;$('bCheckRead').onclick=ctaCheckRead;return;}
+    if(C.stage==='rat1'&&C.run&&!C.run.done){
+      const gp=C.groups[C.run.gi],st=C.run.seq[C.run.si]||{p:''};
+      h='<div class="bigcue watch" style="margin:0 0 8px;"><b>Group '+(C.run.gi+1)+'</b><br>'+gp.label+'</div>'+
+        '<div class="hint">'+(st.p==='test'?'Watch the tube. You will read the final level in a moment.'
+          :st.p==='wait'?'The CS-US interval is running. The clock in the chamber shows simulated minutes.'
+          :st.p==='condensed'?'This '+sn()+' had the same three conditioning trials. The test is next.'
+          :'Nothing to tap yet. Watch the trial.')+'</div>';
+      ta.innerHTML=h;return;}
+    h='<div class="hint" style="margin:0 0 6px;">Hypothesis recorded.</div>';
+    C.groups.forEach((gp,i)=>{if(!C.data[i].length)return;
+      h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Group '+(i+1)+': '+gp.short+' (ml)</div><div class="vals">'+
+        C.data[i].map((v,k)=>'<span>'+(k+1)+': '+v.toFixed(1)+'</span>').join('')+'</div>';});
+    ta.innerHTML=h;return;}
+  if(e==='preexp'){
+    const X=E.px;if(!X){ta.innerHTML='';return;}
+    let h='';
+    if(X.stage==='predict'&&!X.pred){
+      h+='<div style="font-size:13px;font-weight:600;margin:0 0 6px;">After Phase 2, how will this experimental '+sn()+' compare with a control '+sn()+'?</div>'+
+        '<div class="choicebtns" style="grid-template-columns:1fr;">'+
+        '<button class="cb" data-p="less">It will show <b>less</b> fear of the tone</button>'+
+        '<button class="cb" data-p="same">It will show about the <b>same</b> fear</button>'+
+        '<button class="cb" data-p="more">It will show <b>more</b> fear</button></div>';}
+    else if(X.stage==='testing'&&X.test&&!X.test.done){const T=X.test;
+      h+='<button class="tally slate" id="bTA"'+(T.phase==='silent'?'':' disabled')+'>Silent period presses (A)<b id="tA">'+T.studentA+'</b></button>'+
+        '<button class="tally" id="bTB"'+(T.phase==='cs'?'':' disabled')+'>Tone period presses (B)<b id="tB">'+T.studentB+'</b></button>'+
+        '<div class="hint">Only the active period accepts taps. The space bar works too.</div>';}
+    else if(X.stage==='testing'&&X.test&&X.test.done){const T=X.test;
+      h+='<div class="formulabox">'+srText(P.preexp.formula)+'</div>'+
+        '<div class="row2"><div class="ctrl"><label>Your A</label><input type="number" value="'+T.studentA+'" disabled></div>'+
+        '<div class="ctrl"><label>Your B</label><input type="number" value="'+T.studentB+'" disabled></div></div>'+
+        '<div class="ctrl"><label>Your tone suppression ratio</label><input type="number" step="0.01" id="inSR"></div>'+
+        '<button class="runbtn" id="bCheckSR">Check my ratio</button>';}
+    else{
+      if(X.pred)h+='<div class="hint">Prediction: <b>'+X.pred+'</b> fear of the tone than a control rat.</div>';
+      if(X.ctrl.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Control group tone SRs</div><div class="vals">'+
+        X.ctrl.map((r,i)=>'<span>'+(i+1)+': '+r.SR.toFixed(2)+'</span>').join('')+'</div>';
+      if(X.exp.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Experimental group tone SRs</div><div class="vals">'+
+        X.exp.map((r,i)=>'<span>'+(i+1)+': '+r.SR.toFixed(2)+'</span>').join('')+'</div>';
+      if(X.stage==='running'&&!E.last){const arr=X.group==='ctrl'?X.ctrl:X.exp,left=P.preexp.subj-arr.length;
+        if(left>1)h+='<button class="runbtn alt" id="bRest" style="margin-top:10px;">Run the remaining '+left+' '+snp()+' in the '+(X.group==='ctrl'?'control':'experimental')+' group</button>';}}
+    ta.innerHTML=h;
+    ta.querySelectorAll('.cb').forEach(b=>b.onclick=()=>{E.px.pred=b.dataset.p;buildTask();
+      say('Prediction recorded. Run Phase 2.','');});
+    const c=$('bCheckSR');if(c)c.onclick=pxCheckSR;
+    const ba=$('bTA');if(ba)ba.onclick=()=>pxTallyPress('A');
+    const bb=$('bTB');if(bb)bb.onclick=()=>pxTallyPress('B');
+    const br=$('bRest');if(br)br.onclick=pxRunRest;
+    return;}
+  if(e==='blocking'){
+    const B=E.blk;if(!B){ta.innerHTML='';return;}
+    let h='<div id="vbars"></div>';
+    if(B.stage==='predict'&&!B.pred){
+      h+='<div style="font-size:13px;font-weight:600;margin:8px 0 6px;">After Phase 2, will the light produce a strong CR?</div>'+
+        '<div class="choicebtns"><button class="cb" data-p="strong">Strong CR</button><button class="cb" data-p="weak">Weak CR</button></div>';}
+    else if(B.stage==='testing'&&B.test&&!B.test.done){const T=B.test;
+      h+='<button class="tally slate" id="bTA"'+(T.phase==='silent'?'':' disabled')+'>Silent period presses (A)<b id="tA">'+T.studentA+'</b></button>'+
+        '<button class="tally'+(T.which==='light'?' amber':'')+'" id="bTB"'+(T.phase==='cs'?'':' disabled')+'>'+T.which.charAt(0).toUpperCase()+T.which.slice(1)+' period presses (B)<b id="tB">'+T.studentB+'</b></button>';}
+    else if(B.stage==='testing'&&B.test&&B.test.done){const T=B.test;
+      h+='<div class="formulabox">'+srText(P.blocking.formula)+'</div>'+
+        '<div class="row2"><div class="ctrl"><label>Your A</label><input type="number" value="'+T.studentA+'" disabled></div>'+
+        '<div class="ctrl"><label>Your B</label><input type="number" value="'+T.studentB+'" disabled></div></div>'+
+        '<div class="ctrl"><label>Your '+T.which+' suppression ratio</label><input type="number" step="0.01" id="inSR"></div>'+
+        '<button class="runbtn" id="bCheckSR">Check my ratio</button>';}
+    else{
+      if(B.pred)h+='<div class="hint">Prediction: a <b>'+B.pred+'</b> CR to the light.</div>';
+      if(B.std.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Standard group light SRs</div><div class="vals">'+
+        B.std.map((r,i)=>'<span>'+(i+1)+': '+r.light.SR.toFixed(2)+'</span>').join('')+'</div>';
+      if(B.exp.length)h+='<div style="font-size:12px;font-weight:600;margin-top:8px;">Experimental group light SRs</div><div class="vals">'+
+        B.exp.map((r,i)=>'<span>'+(i+1)+': '+r.light.SR.toFixed(2)+'</span>').join('')+'</div>';}
+    ta.innerHTML=h;
+    ta.querySelectorAll('.cb').forEach(b=>b.onclick=()=>{E.blk.pred=b.dataset.p;buildTask();
+      say('Prediction recorded. Run Phase 2.','');});
+    const c=$('bCheckSR');if(c)c.onclick=blkCheckSR;
+    const ba=$('bTA');if(ba)ba.onclick=()=>blkTallyPress('A');
+    const bb=$('bTB');if(bb)bb.onclick=()=>blkTallyPress('B');
+    drawVBars(B.Vt/.55,B.Vl/.55);return;}
+  ta.innerHTML='';
+}
+/* Starting over lands on the same button students have just clicked a dozen times
+   to advance subjects, so a single stray click used to wipe a finished data set
+   before it had been exported. Throwing data away now takes a second, deliberate
+   click on a button that has visibly changed into a warning. */
+let resetArmed=false,resetTimer=null;
+function disarmReset(){
+  resetArmed=false;clearTimeout(resetTimer);
+  const r=$('bRun');if(r){r.classList.remove('danger');if(E.last)r.textContent='Run again';}
+}
+function confirmReset(){
+  if(resetArmed){resetArmed=false;clearTimeout(resetTimer);
+    const r=$('bRun');if(r)r.classList.remove('danger');return true;}
+  resetArmed=true;
+  const r=$('bRun');if(r){r.textContent='Click again to discard this data';r.classList.add('danger');}
+  say('<b>This will erase the data you just collected.</b> Export your CSV first if you have not already. Click again to start over, or leave it alone and nothing is lost.','bad');
+  resetTimer=setTimeout(disarmReset,6000);
+  return false;
+}
+function onRun(){
+  actx();
+  if(E.exp==='acq'){
+    if(E.last&&E.last.type==='acq'){if(!confirmReset())return;startAcq();return;}
+    if(!E.sess)startAcq();else if(E.sess.waiting)beginTrial();return;}
+  if(E.exp==='intensity'){const I=E.int;if(!I.pred)return;
+    if(E.last){if(!confirmReset())return;resetIntensity();return;}
+    runNextDog();return;}
+  if(E.exp==='cer'){const X=E.cerX;
+    if(E.last){if(!confirmReset())return;resetCer();return;}
+    if(X.stage==='design')startObservation();
+    else if(X.stage==='running')runNextRat();
+    return;}
+  if(E.exp==='cta'){const C=E.cta;
+    if(E.last){if(!confirmReset())return;resetCta();return;}
+    if(!C.pred){say('Commit a prediction before you collect data.','bad');return;}
+    ctaStartRat();return;}
+  if(E.exp==='preexp'){const X=E.px;
+    if(E.last){if(!confirmReset())return;resetPx();return;}
+    if(X.stage==='design')pxRunPhase(1);
+    else if(X.stage==='predict'){if(!X.pred){say('Commit a prediction before Phase 2.','bad');return;}pxRunPhase(2);}
+    else if(X.stage==='test')pxStartTest();
+    else if(X.stage==='ctrlPhase2'){say('The control group gets no Phase 1. Going straight to Phase 2.','');pxRunPhase(2);}
+    else if(X.stage==='running')pxRunNextRat();
+    return;}
+  const B=E.blk;
+  if(E.last){if(!confirmReset())return;resetBlk();return;}
+  if(B.stage==='design')blkRunPhase(1);
+  else if(B.stage==='predict'){if(!B.pred){say('Commit a prediction before Phase 2.','bad');return;}blkRunPhase(2);}
+  else if(B.stage==='testTone')blkStartTest('tone');
+  else if(B.stage==='testLight')blkStartTest('light');
+  else if(B.stage==='running')blkRunNextRat();
+}
+
+/* ---------- loop ---------- */
+let lastT=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  const raw=Math.min(60,ts-lastT)/1000;lastT=ts;
+  E.t+=raw;
+  E.flash.us=Math.max(0,E.flash.us-raw*2.2);
+  E.flash.shock=Math.max(0,E.flash.shock-raw*2.2);
+  E.flash.press=Math.max(0,E.flash.press-raw*5);
+  E.mouth=Math.max(0,E.mouth-raw*1.6);
+  if(E.exp==='acq'&&E.trial&&!E.trial.ended)trialTick(E.trial.measuring?raw:raw*4);
+  if(E.exp==='intensity')intTick(raw);
+  if(E.exp==='cer'&&E.cerX&&E.cerX.obs&&!E.cerX.obs.done)cerTick(raw);
+  if(E.exp==='blocking'&&E.blk){if(E.blk.running)blkTick(raw);if(E.blk.test&&!E.blk.test.done)blkTestTick(raw);}
+  if(E.exp==='cta'&&E.cta&&E.cta.run&&!E.cta.run.done)ctaTick(raw);
+  if(E.exp==='preexp'&&E.px){if(E.px.running)pxTick(raw);if(E.px.test&&!E.px.test.done)pxTestTick(raw);}
+  if(E.exp==='cer'||E.exp==='blocking'||E.exp==='preexp'){const fs=fearState();fearRatTick(raw,fs.supp,fs.hasLever);}
+  const dspd=(E.exp==='acq'&&E.trial&&E.trial.measuring)?95:150;
+  for(const d of E.drops){d.t+=raw;d.y+=raw*dspd;}
+  E.drops=E.drops.filter(d=>d.y<260);
+  drawScene();
+}
+
+/* ---------- scene ---------- */
+const sc=$('scene'),g=sc.getContext('2d'),SW=560,SH=340;
+function drawScene(){g.clearRect(0,0,SW,SH);g.fillStyle='#eef4fb';g.fillRect(0,0,SW,SH);
+  if(E.exp==='acq'||E.exp==='intensity')sceneSaliva();
+  else if(E.exp==='cta')sceneCta();
+  else sceneFear();
+  drawTimeline();}
+/* ---- vexil drawn in profile, used by the taste-aversion scene ---- */
+function drawLabRat(cx0,cy0,s,hunched){drawRatProfile(cx0,cy0,s,{hunched:hunched});}
+/* =========================================================
+   THE VEXIL
+   The subject species. Vexils are not real animals; they were
+   invented for this course so that aversive procedures are run on
+   a creature that does not exist. Named for the vexillum, a raised
+   standard: a vexil carries three translucent crest fins along its
+   spine that glow when it is calm and go dark and flat when it is
+   frightened, so its emotional state is visible at a glance.
+   Profile view, nose to the left.
+   opts: hunched, rear (0-1), tremble (0-1), legs (phase), calm (0-1)
+   ========================================================= */
+function drawRatProfile(cx0,cy0,s,o){
+  g.save();g.translate(cx0,cy0);g.scale(s,s);
+  drawCreature(g,spec(),Object.assign({t:E.t},o||{}));
+  g.restore();}
+function sceneCta(){
+  const C=E.cta,R=C&&C.run,gp=R?C.groups[R.gi]:(C?C.groups[C.gi]:null);
+  const st=R&&!R.done?(R.seq[R.si]||{p:''}):{p:''};
+  const csOn=st.p==='cs'||st.p==='test',buzz=gp&&gp.cs==='buzz';
+  const level=R?R.level:TUBE_START;
+  /* graduated drinking tube */
+  const tx=86,tTop=44,tBot=264,tW=42,ppm=(tBot-tTop)/TUBE_START;
+  g.fillStyle='#f7fafd';g.fillRect(tx,tTop,tW,tBot-tTop);
+  const fh=clamp(level,0,TUBE_START)*ppm;
+  const fluid=gp&&gp.cs==='sac'?'#f2b9d3':'#bcd6ee';
+  g.fillStyle=fluid;g.fillRect(tx+2,tBot-fh,tW-4,fh);
+  g.fillStyle='rgba(255,255,255,.55)';g.fillRect(tx+2,tBot-fh,5,fh);
+  g.strokeStyle='#94a6b8';g.lineWidth=2;g.strokeRect(tx,tTop,tW,tBot-tTop);
+  g.font='9px sans-serif';g.textAlign='right';
+  for(let h=0;h<=Math.round(TUBE_START/TUBE_STEP);h++){const ml=h*TUBE_STEP,y=tBot-ml*ppm;
+    const maj=(ml%5===0),mid=(ml%1===0);
+    g.strokeStyle=maj?'#5c6b7a':mid?'#96a7b8':'#c2ccd8';g.lineWidth=maj?1.7:1;
+    g.beginPath();g.moveTo(tx+tW,y);g.lineTo(tx+tW-(maj?14:mid?9:5),y);g.stroke();
+    if(maj){g.fillStyle='#5c6b7a';g.fillText(ml,tx-3,y+3);}}
+  if(fh>0){g.strokeStyle='#7a4a63';g.lineWidth=1.6;g.beginPath();g.moveTo(tx+2,tBot-fh);g.lineTo(tx+tW-2,tBot-fh);g.stroke();}
+  g.fillStyle='#5c6b7a';g.font='11px sans-serif';g.textAlign='center';
+  g.fillText('drinking tube (ml)',tx+tW/2,tBot+16);
+  g.fillStyle='#66717f';g.fillRect(tx+tW/2-3,tBot,6,16);
+  /* CS label */
+  g.font='bold 12px sans-serif';g.fillStyle=csOn?'#c2408a':'#8895a4';
+  g.fillText(gp?(gp.cs==='sac'?'CS: '+gp.conc.toFixed(1)+'% saccharin':'CS: buzzer'):'CS',tx+tW/2,tTop-12);
+  if(buzz&&csOn){g.strokeStyle='rgba(194,64,138,'+(.35+.45*Math.abs(Math.sin(E.t*9)))+')';g.lineWidth=2;
+    for(let r=1;r<=3;r++){g.beginPath();g.arc(tx+tW+6,tBot+6,8+r*9,-1.1,.4);g.stroke();}}
+  /* vexil */
+  const ill=st.p==='us'&&gp&&gp.us==='ill',shk=st.p==='us'&&gp&&gp.us==='shock';
+  drawRatProfile(232,246,1.05,{hunched:ill||E.flash.us>.2,
+    calm:1-clamp((ill?.75:0)+E.flash.us*.6+E.flash.shock*.8,0,1)});
+  if(ill||E.flash.us>.05){g.globalAlpha=clamp(Math.max(ill?.5:0,E.flash.us*.5),0,.5);
+    g.fillStyle='#5fa86a';g.beginPath();g.ellipse(232,232,64,40,0,0,7);g.fill();g.globalAlpha=1;}
+  /* grid floor for shock groups */
+  if(gp&&gp.us==='shock'){
+    g.strokeStyle=E.flash.shock>0?'#e34a4a':'#9fb0c1';g.lineWidth=E.flash.shock>0?3:2;
+    for(let x=180;x<=470;x+=13){g.beginPath();g.moveTo(x,268);g.lineTo(x,280);g.stroke();}
+    if(E.flash.shock>0){g.globalAlpha=clamp(E.flash.shock,0,.4);g.fillStyle='#e34a4a';g.fillRect(180,262,290,20);g.globalAlpha=1;}}
+  /* US panel */
+  const ux=420,uy=104;
+  g.fillStyle='#eef4fb';g.strokeStyle='#c3cedb';g.lineWidth=1.5;
+  g.beginPath();g.roundRect?g.roundRect(ux-64,uy-46,128,92,10):g.rect(ux-64,uy-46,128,92);g.fill();g.stroke();
+  g.textAlign='center';g.font='11px sans-serif';g.fillStyle='#5c6b7a';
+  if(!gp||gp.us==='none'){g.fillText('US: none',ux,uy+4);g.fillText('(control group)',ux,uy+20);}
+  else if(gp.us==='ill'){
+    g.fillStyle=ill?'#3d8c50':'#a9bcae';g.beginPath();g.ellipse(ux,uy-12,15,21,0,0,7);g.fill();
+    g.fillStyle='#eef4fb';g.fillRect(ux-4,uy-38,8,8);
+    g.fillStyle=ill?'#3d8c50':'#5c6b7a';g.fillText('US: LiCl '+gp.dose+' mg/kg',ux,uy+22);
+    g.fillText(ill?'the '+sn()+' is ill':'',ux,uy+36);}
+  else{
+    g.fillStyle=shk||E.flash.shock>0?'#e34a4a':'#b9a6a6';
+    g.beginPath();g.moveTo(ux+6,uy-32);g.lineTo(ux-10,uy-4);g.lineTo(ux+1,uy-4);g.lineTo(ux-6,uy+18);g.lineTo(ux+12,uy-10);g.lineTo(ux,uy-10);g.closePath();g.fill();
+    g.fillStyle=shk?'#e34a4a':'#5c6b7a';g.fillText('US: shock '+gp.mA.toFixed(2)+' mA',ux,uy+34);}
+  /* simulated clock */
+  if(R&&!R.done){
+    g.fillStyle='#1b2733';g.font='bold 13px sans-serif';g.textAlign='left';
+    const cap=st.p==='cs'?'CS present  ·  minute '+R.simMin.toFixed(1)+' of 1.0'
+      :st.p==='wait'?'CS-US interval  ·  minute '+R.simMin.toFixed(0)+' of '+gp.interval
+      :st.p==='us'?'US delivered':st.p==='nous'?'No US for this group'
+      :st.p==='condensed'?'Three conditioning trials completed'
+      :st.p==='test'?'TEST  ·  CS alone, no US':'';
+    /* clear of the CS label that sits above the drinking tube on the left */
+    g.fillText(cap,178,22);
+    g.font='11px sans-serif';g.fillStyle='#5c6b7a';
+    g.fillText(st.p==='test'?'Read the tube when it stops.'
+      :st.p==='condensed'?''+SN()+' '+R.idx+', same treatment as this group'
+      :'Conditioning trial '+(st.k||1)+' of 3',178,38);}
+  ind(SW-70,14,'CS',csOn,'#c2408a');ind(SW-70,38,'US',E.flash.us>0||E.flash.shock>0,gp&&gp.us==='shock'?'#e34a4a':'#5fa86a');
+  g.textAlign='left';}
+function drawDog(cx0,cy0,s){
+  g.save();g.translate(cx0,cy0);g.scale(s,s);
+  g.globalAlpha=.14;g.fillStyle='#3a4a5a';g.beginPath();g.ellipse(0,132,74,13,0,0,7);g.fill();g.globalAlpha=1;
+  if(dogReady&&dogImg){const w=210,h=w*(dogImg.height/dogImg.width);g.drawImage(dogImg,-w/2,-108,w,h);g.restore();return;}
+  const T=E.trial||(E.int&&E.int.cur);
+  const alert=(T&&T.t<T.csDur)||E.flash.us>0;
+  g.fillStyle='#fdfbf8';g.strokeStyle='#d6cec6';g.lineWidth=2;
+  g.beginPath();g.ellipse(0,68,54,64,0,0,7);g.fill();g.stroke();
+  g.beginPath();g.ellipse(-30,110,15,30,.12,0,7);g.fill();g.stroke();
+  g.beginPath();g.ellipse(30,110,15,30,-.12,0,7);g.fill();g.stroke();
+  g.fillStyle='#f6f0e8';
+  g.beginPath();g.ellipse(-33,138,17,11,.1,0,7);g.fill();g.stroke();
+  g.beginPath();g.ellipse(33,138,17,11,-.1,0,7);g.fill();g.stroke();
+  g.strokeStyle='#cfc4b8';g.lineWidth=1.2;
+  for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(-33+i*8,142);g.lineTo(-33+i*8,148);g.stroke();
+    g.beginPath();g.moveTo(33+i*8,142);g.lineTo(33+i*8,148);g.stroke();}
+  g.fillStyle='#3b342f';g.beginPath();g.ellipse(34,34,20,26,-.35,0,7);g.fill();
+  const eDrop=alert?-6:0;
+  g.fillStyle='#4a3a2c';
+  g.beginPath();g.moveTo(-40,-56);g.quadraticCurveTo(-82,-70+eDrop,-88,-26+eDrop);g.quadraticCurveTo(-70,-18,-46,-34);g.closePath();g.fill();
+  g.beginPath();g.moveTo(40,-56);g.quadraticCurveTo(82,-70+eDrop,88,-26+eDrop);g.quadraticCurveTo(70,-18,46,-34);g.closePath();g.fill();
+  g.fillStyle='#7d5c46';
+  g.beginPath();g.ellipse(-64,-38+eDrop,12,15,-.5,0,7);g.fill();
+  g.beginPath();g.ellipse(64,-38+eDrop,12,15,.5,0,7);g.fill();
+  g.fillStyle='#c08a52';g.beginPath();g.ellipse(0,-38,50,48,0,0,7);g.fill();
+  g.fillStyle='#3b342f';g.beginPath();g.moveTo(-50,-46);
+  g.quadraticCurveTo(0,-96,50,-46);g.quadraticCurveTo(28,-56,0,-54);g.quadraticCurveTo(-28,-56,-50,-46);g.closePath();g.fill();
+  g.beginPath();g.ellipse(0,-62,42,26,0,0,7);g.fill();
+  g.fillStyle='#fdfbf8';g.beginPath();g.moveTo(0,-78);
+  g.quadraticCurveTo(-11,-40,-13,4);g.quadraticCurveTo(0,10,13,4);g.quadraticCurveTo(11,-40,0,-78);g.closePath();g.fill();
+  g.fillStyle='#f7f1e6';g.beginPath();g.ellipse(0,16,30,24,0,0,7);g.fill();
+  g.fillStyle='#3b342f';g.beginPath();g.ellipse(0,-2,26,20,0,0,7);g.fill();
+  g.fillStyle='#241d19';g.beginPath();g.ellipse(0,4,15,11,0,0,7);g.fill();
+  g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.ellipse(-5,0,5,3,-.3,0,7);g.fill();
+  g.strokeStyle='#241d19';g.lineWidth=2;g.beginPath();g.moveTo(-9,17);g.quadraticCurveTo(0,20+E.mouth*7,9,17);g.stroke();
+  g.fillStyle='#d9a25f';g.beginPath();g.ellipse(-21,-50,9,6,0,0,7);g.fill();
+  g.beginPath();g.ellipse(21,-50,9,6,0,0,7);g.fill();
+  [-21,21].forEach(ex=>{g.fillStyle='#1a1310';g.beginPath();g.arc(ex,-32,11,0,7);g.fill();
+    g.fillStyle='#4a352a';g.beginPath();g.arc(ex,-32,7,0,7);g.fill();
+    g.fillStyle='#0d0906';g.beginPath();g.arc(ex,-32,4.5,0,7);g.fill();
+    g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.arc(ex-3.5,-35,2.6,0,7);g.fill();});
+  g.strokeStyle='rgba(80,70,60,.35)';g.lineWidth=1;
+  for(let i=-1;i<=1;i++){g.beginPath();g.moveTo(-16,10);g.lineTo(-44,4+i*7);g.stroke();
+    g.beginPath();g.moveTo(16,10);g.lineTo(44,4+i*7);g.stroke();}
+  g.restore();
+}
+function sceneSaliva(){
+  const T=E.trial||(E.int&&E.int.cur),csOn=T&&!T.ended&&T.t<T.csDur;
+  const mx=70,my=182;
+  g.fillStyle='#b98a5e';g.beginPath();g.moveTo(mx-26,my);g.lineTo(mx+26,my);g.lineTo(mx+16,my-72);g.lineTo(mx-16,my-72);g.closePath();g.fill();
+  g.fillStyle='#8d6644';g.fillRect(mx-26,my-4,52,6);
+  const rate=(T&&T.measuring)?1.6:4,sw=csOn?Math.sin(E.t*rate)*.55:0;
+  g.strokeStyle='#3a302c';g.lineWidth=3;
+  g.save();g.translate(mx,my-10);g.rotate(sw);g.beginPath();g.moveTo(0,0);g.lineTo(0,-58);g.stroke();
+  g.fillStyle=csOn?'#7c4dff':'#b9aecd';g.fillRect(-5,-42,10,9);g.restore();
+  g.fillStyle=csOn?'#7c4dff':'#5c6b7a';g.font='12px sans-serif';g.textAlign='center';
+  g.fillText('CS: metronome',mx,my+20);
+  /* snout lands at x=288, which is where the drops fall from */
+  g.save();g.translate(350,214);g.scale(1.18,1.18);
+  drawCreature(g,spec(),{calm:1,t:E.t,headDown:E.mouth*3});
+  g.restore();
+  g.fillStyle='#5c6b7a';g.font='bold 12px sans-serif';g.textAlign='center';
+  g.fillText(E.exp==='acq'?DOG_NAME():SN(),350,250);
+  g.fillStyle='#6bb0ff';g.strokeStyle='#3d8fd6';g.lineWidth=1.5;
+  for(const d of E.drops){g.globalAlpha=clamp(1-d.y/260,0,1);
+    g.beginPath();g.ellipse(288,206+d.y,5.4,8.4,0,0,7);g.fill();g.stroke();}
+  g.globalAlpha=1;
+  const cyx=470,cyTop=96,cyBot=236;
+  g.fillStyle='#dfe8f2';g.fillRect(cyx,cyTop,34,cyBot-cyTop);
+  const fallen=T?T.fallen:0,capn=Math.max(12,T?(T.actual||T.n||12):12),fh=(cyBot-cyTop-4)*clamp(fallen/capn,0,1);
+  g.fillStyle='#6bb0ff';g.fillRect(cyx+2,cyBot-2-fh,30,fh);
+  g.strokeStyle='#aebccb';g.lineWidth=2;g.strokeRect(cyx,cyTop,34,cyBot-cyTop);
+  g.fillStyle='#5c6b7a';g.font='11px sans-serif';g.fillText('CR collected',cyx+17,cyBot+16);
+  const bx=300,by=282;
+  /* The dish/stand is apparatus and stays visible throughout, like the metronome
+     frame. The food itself is the US: it must not appear until the CS-US interval
+     has actually elapsed, so it is gated on T.usDone rather than drawn every frame. */
+  const usPresent=!!(T&&T.usDone);
+  g.fillStyle='#8895a4';g.beginPath();g.ellipse(bx,by,38,11,0,0,7);g.fill();
+  if(E.flash.us>0){g.globalAlpha=clamp(E.flash.us,0,1);g.fillStyle='#1fa971';g.beginPath();g.ellipse(bx,by-4,32,8,0,0,7);g.fill();g.globalAlpha=1;}
+  if(usPresent){g.fillStyle='#caa96a';g.beginPath();g.ellipse(bx,by-4,28,7,0,0,7);g.fill();}
+  g.fillStyle='#5c6b7a';g.font='11px sans-serif';g.fillText('US: food',bx,by+22);
+  ind(16,16,'CS',csOn,'#7c4dff');ind(16,42,'US',usPresent||E.flash.us>0,'#1fa971');
+}
+function sceneFear(){
+  const B=E.blk,X=E.cerX,O=X&&X.obs,T=B&&B.test,PX=E.px,PT=PX&&PX.test;
+  const csNow=(E.exp==='cer'&&O&&!O.done&&O.phase==='buzz')||(B&&B.csTone)||(T&&!T.done&&T.phase==='cs'&&T.which==='tone')
+    ||(E.exp==='preexp'&&((PX&&PX.csTone)||(PT&&!PT.done&&PT.phase==='cs')));
+  const lightNow=(B&&B.csLight)||(T&&!T.done&&T.phase==='cs'&&T.which==='light');
+  g.fillStyle='#dfe8f2';g.fillRect(90,66,380,170);
+  g.strokeStyle='#aebccb';g.lineWidth=2;g.strokeRect(90,66,380,170);
+  g.strokeStyle=E.flash.shock>0?'#e34a4a':'#9fb0c1';g.lineWidth=E.flash.shock>0?3:2;
+  for(let x=98;x<=462;x+=13){g.beginPath();g.moveTo(x,232);g.lineTo(x,244);g.stroke();}
+  if(E.flash.shock>0){g.globalAlpha=clamp(E.flash.shock,0,.4);g.fillStyle='#e34a4a';g.fillRect(90,220,380,24);g.globalAlpha=1;}
+  g.fillStyle='#5c6b7a';g.font='12px sans-serif';g.textAlign='center';g.fillText('grid floor',280,264);
+  g.fillStyle=csNow?'#7c4dff':'#8895a4';g.fillRect(112,86,20,28);
+  g.beginPath();g.moveTo(132,86);g.lineTo(150,77);g.lineTo(150,123);g.lineTo(132,114);g.closePath();g.fill();
+  if(csNow){g.strokeStyle='rgba(124,77,255,'+(.35+.45*Math.abs(Math.sin(E.t*8)))+')';g.lineWidth=2;
+    for(let r=1;r<=3;r++){g.beginPath();g.arc(150,100,10+r*8,-.6,.6);g.stroke();}}
+  g.fillStyle=csNow?'#7c4dff':'#5c6b7a';g.textAlign='left';
+  g.fillText(E.exp==='cer'?'CS: buzzer':E.exp==='preexp'?'CS: tone (80 dB)':'CS1: tone',112,140);
+  if(E.exp==='blocking'){
+    g.beginPath();g.arc(420,102,17,0,7);g.fillStyle=lightNow?'#ffca3a':'#d8cfa8';g.fill();
+    if(lightNow){const rg=g.createRadialGradient(420,102,2,420,102,52);rg.addColorStop(0,'rgba(255,196,60,.75)');rg.addColorStop(1,'rgba(255,196,60,0)');
+      g.fillStyle=rg;g.beginPath();g.arc(420,102,52,0,7);g.fill();}
+    g.fillStyle=lightNow?'#d98600':'#5c6b7a';g.textAlign='center';g.fillText('CS2: light',420,140);}
+  const showLever=fearState().hasLever;
+  if(showLever){
+    g.fillStyle=E.flash.press>0?'#2b7fff':'#8895a4';g.fillRect(196,176,44,11);
+    g.fillStyle='#66717f';g.fillRect(236,173,8,17);
+    g.fillStyle='#c4cedb';g.fillRect(192,206,40,18);
+    g.fillStyle='#5c6b7a';g.font='11px sans-serif';g.textAlign='center';g.fillText('lever',218,168);}
+  const supp=fearState().supp;
+  drawRatProfile(FR.x,220,.92,{rear:FR.rear,tremble:FR.tremble,
+    hunched:FR.pose==='freeze'||FR.pose==='hesitant',
+    calm:1-clamp(supp+FR.tremble*.6,0,1),
+    legs:FR.pose==='walk'?FR.legs:undefined});
+  const LBL={freeze:'frozen',walk:'moving away',hesitant:'hesitating at the lever',
+    press:'PRESSING LEVER',atlever:'pressing freely',idle:'exploring'};
+  g.fillStyle=(FR.pose==='freeze'||FR.tremble>.3)?'#e34a4a':FR.pose==='hesitant'?'#d98600':'#5c6b7a';
+  g.font='12px sans-serif';g.textAlign='right';
+  g.fillText(LBL[FR.pose]||'',SW-16,24);g.textAlign='left';
+  ind(16,16,'CS',csNow||lightNow,csNow?'#7c4dff':'#ffca3a');ind(16,42,'press',E.flash.press>0,'#2b7fff');
+}
+function ind(x,y,label,on,col){g.beginPath();g.arc(x+8,y+6,7,0,7);g.fillStyle=on?col:'#d3dce6';g.fill();
+  g.fillStyle=on?col:'#9aa7b4';g.font='11px sans-serif';g.textAlign='left';g.fillText(label,x+21,y+10);}
+function drawTimeline(){
+  const y=SH-30,x0=24,x1=SW-24;
+  g.fillStyle='#dfe8f2';g.fillRect(x0,y,x1-x0,18);
+  g.strokeStyle='#c3cedb';g.lineWidth=1;g.strokeRect(x0,y,x1-x0,18);
+  g.font='11px sans-serif';g.textAlign='left';
+  const T=E.trial||(E.int&&E.int.cur);
+  if((E.exp==='acq'||E.exp==='intensity')&&T){
+    const hasUS=T.hasUS!==false;   /* Exp 2's dogs have no isAcq/hasUS field and always get a US */
+    const total=Math.max(T.csDur,hasUS?T.usAt:0)+1.5,csW=(T.csDur/total)*(x1-x0);
+    g.fillStyle='rgba(124,77,255,.35)';g.fillRect(x0,y,csW,18);
+    const ux=x0+(T.usAt/total)*(x1-x0);
+    if(hasUS){g.strokeStyle='#1fa971';g.lineWidth=2;g.beginPath();g.moveTo(ux,y-3);g.lineTo(ux,y+21);g.stroke();}
+    const px=x0+clamp(T.t/total,0,1)*(x1-x0);
+    g.strokeStyle='#1b2733';g.lineWidth=2;g.beginPath();g.moveTo(px,y-6);g.lineTo(px,y+24);g.stroke();
+    /* inside the bar: above it these collided with the "US: food" dish label */
+    g.fillStyle='#5c6b7a';g.fillText('CS',x0+5,y+13);
+    if(hasUS)g.fillText('US',clamp(ux+5,x0+24,x1-20),y+13);
+  } else if(E.exp==='cta'){
+    const C=E.cta,R=C&&C.run,st=R&&!R.done?(R.seq[R.si]||{p:''}):null;
+    if(st&&st.p!=='test'){
+      const gp=C.groups[R.gi],total=Math.max(2,gp.interval+1),tw=x1-x0;
+      const csW=(1/total)*tw;
+      g.fillStyle='rgba(194,64,138,.35)';g.fillRect(x0,y,csW,18);
+      if(gp.us!=='none'){const ux2=x0+(gp.interval/total)*tw;
+        g.strokeStyle=gp.us==='shock'?'#e34a4a':'#5fa86a';g.lineWidth=2;
+        g.beginPath();g.moveTo(ux2,y-3);g.lineTo(ux2,y+21);g.stroke();
+        g.fillStyle='#5c6b7a';g.fillText('US ('+gp.interval+' min)',Math.min(ux2+6,x1-70),y-6);}
+      const cur=st.p==='cs'?R.simMin:st.p==='wait'?R.simMin:gp.interval;
+      const px=x0+clamp(cur/total,0,1)*tw;
+      g.strokeStyle='#1b2733';g.lineWidth=2;g.beginPath();g.moveTo(px,y-6);g.lineTo(px,y+24);g.stroke();
+      g.fillStyle='#5c6b7a';g.fillText('CS (1 min)',x0+4,y-6);}
+    else if(st){g.fillStyle='rgba(194,64,138,.35)';g.fillRect(x0,y,x1-x0,18);
+      g.fillStyle='#5c6b7a';g.fillText('test: CS alone, no US',x0+4,y-6);}
+    else{g.fillStyle='#9aa7b4';g.fillText('trial timeline',x0+4,y-6);}
+  } else {
+    const O=(E.exp==='cer'&&E.cerX&&E.cerX.obs)||(E.exp==='blocking'&&E.blk&&E.blk.test)||(E.exp==='preexp'&&E.px&&E.px.test);
+    if(O&&!O.done){const sEnd=O.silentEnd,cEnd=O.csEnd||O.buzzEnd,tw=x1-x0;
+      g.save();g.globalAlpha=.2;g.fillStyle=O.which==='light'?'#ffca3a':'#7c4dff';
+      g.fillRect(x0+(sEnd/O.total)*tw,y,((cEnd-sEnd)/O.total)*tw,18);g.restore();
+      const px=x0+clamp(O.t/O.total,0,1)*tw;
+      g.strokeStyle='#1b2733';g.lineWidth=2;g.beginPath();g.moveTo(px,y-6);g.lineTo(px,y+24);g.stroke();
+      g.fillStyle='#5c6b7a';g.fillText('silent (A)',x0+4,y-6);g.fillText('CS (B)',x0+(sEnd/O.total)*tw+6,y-6);}
+    else{g.fillStyle='#9aa7b4';g.fillText('trial timeline',x0+4,y-6);}}
+}
+
+/* ---------- charts ---------- */
+const ch=$('chart'),cx=ch.getContext('2d');
+function clearChart(){cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  cx.fillStyle='#aab6c3';cx.font='12px sans-serif';cx.textAlign='center';cx.fillText('Your data will appear here as you record it',ch.width/2,ch.height/2);}
+function axes(x0,y0,x1,y1,xl,yl){cx.strokeStyle='#cdd8e4';cx.lineWidth=1;cx.beginPath();cx.moveTo(x0,y1);cx.lineTo(x0,y0);cx.lineTo(x1,y0);cx.stroke();
+  cx.fillStyle='#5c6b7a';cx.font='11px sans-serif';cx.textAlign='center';cx.fillText(xl,(x0+x1)/2,ch.height-6);
+  cx.save();cx.translate(12,(y0+y1)/2);cx.rotate(-Math.PI/2);cx.fillText(yl,0,0);cx.restore();}
+function drawAcqChart(){
+  const d=E.last;if(!d)return;
+  cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  const W=ch.width,H=ch.height,x0=46,y0=H-32,x1=W-14,y1=16,maxY=Math.max(10,Math.max(...d.meanActual)*1.25);
+  axes(x0,y0,x1,y1,'Trial','Drops of saliva');
+  const n=d.trials.length,sx=i=>x0+(n>1?i/(n-1):0)*(x1-x0),sy=v=>y0-(v/maxY)*(y0-y1);
+  const di=d.trials.findIndex(t=>t>d.acqN);
+  if(di>0){const dx=sx(di-.5);cx.strokeStyle='#e3b7b7';cx.setLineDash([4,4]);
+    cx.beginPath();cx.moveTo(dx,y1);cx.lineTo(dx,y0);cx.stroke();cx.setLineDash([]);
+    cx.fillStyle='#9aa7b4';cx.font='10px sans-serif';cx.textAlign='center';
+    cx.fillText('acquisition',(x0+dx)/2,y1+2);cx.fillText('extinction',(dx+x1)/2,y1+2);}
+  cx.strokeStyle='#7c4dff';cx.lineWidth=2.5;cx.beginPath();
+  d.meanActual.forEach((v,i)=>{i?cx.lineTo(sx(i),sy(v)):cx.moveTo(sx(i),sy(v));});cx.stroke();
+  cx.fillStyle='#7c4dff';d.meanActual.forEach((v,i)=>{cx.beginPath();cx.arc(sx(i),sy(v),3.4,0,7);cx.fill();});
+  if(d.yours.some(v=>v!==null)){cx.strokeStyle='#2b7fff';cx.lineWidth=2;cx.setLineDash([5,4]);cx.beginPath();let st=false;
+    d.yours.forEach((v,i)=>{if(v===null)return;if(!st){cx.moveTo(sx(i),sy(v));st=true;}else cx.lineTo(sx(i),sy(v));});cx.stroke();cx.setLineDash([]);}
+  cx.fillStyle='#5c6b7a';cx.font='10px sans-serif';cx.textAlign='center';
+  d.trials.forEach((t,i)=>cx.fillText(t,sx(i),y0+14));
+  cx.textAlign='left';cx.fillStyle='#7c4dff';cx.fillText('group mean',x0+8,y1+14);
+  cx.fillStyle='#2b7fff';cx.fillText('your counts ('+DOG_NAME()+')',x0+8,y1+28);
+}
+function drawBars(st,labA,labB,ylab){
+  cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  const W=ch.width,H=ch.height,x0=46,y0=H-44,x1=W-14,y1=16;
+  const maxY=Math.max(st.aM+st.aSD,st.bM+st.bSD,.1)*1.3;
+  axes(x0,y0,x1,y1,'Group',ylab);
+  [{l:labA,m:st.aM,s:st.aSD,c:'#7c4dff'},{l:labB,m:st.bM,s:st.bSD,c:'#2b7fff'}]
+  .forEach((gp,i)=>{const bw=78,gap=(x1-x0-2*bw)/3,bx=x0+gap+i*(bw+gap),h=(gp.m/maxY)*(y0-y1);
+    cx.fillStyle=gp.c;cx.fillRect(bx,y0-h,bw,h);
+    const top=y0-h,e=(gp.s/maxY)*(y0-y1);
+    cx.strokeStyle='#33414f';cx.lineWidth=1.5;cx.beginPath();
+    cx.moveTo(bx+bw/2,top-e);cx.lineTo(bx+bw/2,top+e);cx.moveTo(bx+bw/2-7,top-e);cx.lineTo(bx+bw/2+7,top-e);
+    cx.moveTo(bx+bw/2-7,top+e);cx.lineTo(bx+bw/2+7,top+e);cx.stroke();
+    cx.fillStyle='#1b2733';cx.font='11px sans-serif';cx.textAlign='center';
+    cx.fillText(gp.l,bx+bw/2,y0+16);cx.fillText('M = '+gp.m.toFixed(2),bx+bw/2,top-e-8);});
+}
+function drawMultiBars(groups,ylab){
+  cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  const W=ch.width,H=ch.height,x0=46,y0=H-52,x1=W-14,y1=16,n=groups.length;
+  const maxY=Math.max(...groups.map(gp=>gp.M+gp.SD),.1)*1.28;
+  axes(x0,y0,x1,y1,'',ylab);
+  const cols=['#7c4dff','#2b7fff','#1fa971','#d98600','#e34a4a','#00a3a3'];
+  const bw=Math.min(84,(x1-x0)/(n+1)*.8),gap=(x1-x0-n*bw)/(n+1);
+  groups.forEach((gp,i)=>{const bx=x0+gap+i*(bw+gap),h=(gp.M/maxY)*(y0-y1);
+    cx.fillStyle=cols[i%cols.length];cx.fillRect(bx,y0-h,bw,h);
+    const top=y0-h,e=(gp.SD/maxY)*(y0-y1);
+    cx.strokeStyle='#33414f';cx.lineWidth=1.4;cx.beginPath();
+    cx.moveTo(bx+bw/2,top-e);cx.lineTo(bx+bw/2,top+e);cx.moveTo(bx+bw/2-6,top-e);cx.lineTo(bx+bw/2+6,top-e);
+    cx.moveTo(bx+bw/2-6,top+e);cx.lineTo(bx+bw/2+6,top+e);cx.stroke();
+    cx.fillStyle='#1b2733';cx.font='10.5px sans-serif';cx.textAlign='center';
+    cx.fillText(gp.M.toFixed(2),bx+bw/2,top-e-6);
+    const words=String(gp.short||gp.label).replace(/&rarr;/g,'+').split(' ');let line='',ln=0;
+    words.forEach(w=>{if((line+' '+w).trim().length>13){cx.fillText(line,bx+bw/2,y0+15+ln*11);line=w;ln++;}
+      else line=(line+' '+w).trim();});
+    cx.fillText(line,bx+bw/2,y0+15+ln*11);});
+}
+/* csColor is the legend colour of the element actually under test, so the shaded
+   band always names the same stimulus the legend does. */
+function drawLiveRecord(O,csLabel,csColor){
+  csColor=csColor||'#7c4dff';
+  cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  const W=ch.width,H=ch.height,x0=46,y0=H-32,x1=W-14,y1=16;
+  axes(x0,y0,x1,y1,'Time (s)','Cumulative lever presses');
+  const sEnd=O.silentEnd,cEnd=O.csEnd||O.buzzEnd;
+  const maxC=Math.max(10,O.cum*1.15),sx=t=>x0+(t/O.total)*(x1-x0),sy=c=>y0-(c/maxC)*(y0-y1);
+  /* The shaded band is the CS period, so it carries the CS colour from the
+     legend. Red belongs to the US alone, and the silent baseline is no stimulus
+     at all, so it stays neutral. */
+  cx.save();cx.globalAlpha=.12;cx.fillStyle=csColor;cx.fillRect(sx(sEnd),y1,sx(cEnd)-sx(sEnd),y0-y1);cx.restore();
+  cx.fillStyle=csColor;cx.font='10px sans-serif';cx.textAlign='center';cx.fillText(csLabel+' (B)',(sx(sEnd)+sx(cEnd))/2,y1+2);
+  cx.fillStyle='#5c6b7a';cx.fillText('silent (A)',sx(sEnd/2),y1+2);
+  cx.strokeStyle='#2b7fff';cx.lineWidth=2.4;cx.beginPath();cx.moveTo(x0,y0);
+  O.rec.forEach(p=>cx.lineTo(sx(p.t),sy(p.c)));cx.stroke();
+}
+function drawCerLive(){const O=E.cerX&&E.cerX.obs;if(O)drawLiveRecord(O,'buzzer');}
+function drawPxTestLive(){const T=E.px&&E.px.test;if(T)drawLiveRecord(T,'tone');}
+function drawBlkTestLive(){const T=E.blk&&E.blk.test;
+  if(T)drawLiveRecord(T,T.which,T.which==='light'?'#ffca3a':'#7c4dff');}
+function drawBlockChart(){
+  const d=E.last;if(!d||d.type!=='blocking')return;const s=d.stats;
+  cx.clearRect(0,0,ch.width,ch.height);cx.fillStyle='#fbfdff';cx.fillRect(0,0,ch.width,ch.height);
+  const W=ch.width,H=ch.height,x0=46,y0=H-46,x1=W-14,y1=16;
+  const vals=[s.stdToneM,s.stdLightM,s.expToneM,s.expLightM],sds=[s.stdToneSD,s.stdLightSD,s.expToneSD,s.expLightSD];
+  const maxY=Math.max(...vals.map((v,i)=>v+sds[i]),.1)*1.3;
+  axes(x0,y0,x1,y1,'','Suppression ratio');
+  [{l:'Std tone',v:vals[0],s:sds[0],c:'#7c4dff'},{l:'Std light',v:vals[1],s:sds[1],c:'#c9a3ff'},
+   {l:'Exp tone',v:vals[2],s:sds[2],c:'#2b7fff'},{l:'Exp light',v:vals[3],s:sds[3],c:'#9cc4ff'}]
+  .forEach((gp,i)=>{const bw=62,gap=(x1-x0-4*bw)/5,bx=x0+gap+i*(bw+gap),h=(gp.v/maxY)*(y0-y1);
+    cx.fillStyle=gp.c;cx.fillRect(bx,y0-h,bw,h);
+    const top=y0-h,e=(gp.s/maxY)*(y0-y1);
+    cx.strokeStyle='#33414f';cx.lineWidth=1.4;cx.beginPath();
+    cx.moveTo(bx+bw/2,top-e);cx.lineTo(bx+bw/2,top+e);cx.moveTo(bx+bw/2-6,top-e);cx.lineTo(bx+bw/2+6,top-e);
+    cx.moveTo(bx+bw/2-6,top+e);cx.lineTo(bx+bw/2+6,top+e);cx.stroke();
+    cx.fillStyle='#1b2733';cx.font='10.5px sans-serif';cx.textAlign='center';
+    cx.fillText(gp.l,bx+bw/2,y0+16);cx.fillText(gp.v.toFixed(2),bx+bw/2,top-e-6);});
+}
+
+/* ---------- export ---------- */
+function download(n,t,m){try{
+  /* BOM so Excel reads the UTF-8 arrows and Greek letters instead of mojibake */
+  const parts=(m==='text/csv')?['﻿',t]:[t];
+  const b=new Blob(parts,{type:m||'text/plain'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);return true;}catch(e){return false;}}
+function showModal(ti,tx,n,m){
+  $('modalTitle').textContent=ti;$('modalTxt').value=tx;
+  const ok=download(n,tx,m),ta=$('modalTxt');
+  /* A download can be blocked without throwing (embedded pages, locked-down lab
+     machines), so never promise it worked — always offer the clipboard route. */
+  $('modalDl').innerHTML=(ok?'Saving <b>'+n+'</b> to your downloads folder. ':'')+
+    'If no file appears, press <b>Copy all to clipboard</b>, paste into a blank spreadsheet, and save it as <b>'+n+'</b>.';
+  ta.onclick=()=>ta.select();
+  $('modalCopy').textContent='Copy all to clipboard';
+  $('modalCopy').onclick=()=>{ta.focus();ta.select();
+    const done=()=>{$('modalCopy').textContent='Copied';
+      setTimeout(()=>{$('modalCopy').textContent='Copy all to clipboard';},1600);};
+    const legacy=()=>{try{document.execCommand('copy');done();}catch(e){}};
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(ta.value).then(done,legacy);
+    else legacy();};
+  $('modalDown').onclick=()=>download(n,tx,m);
+  $('modal').classList.add('show');}
+const EXPNAME={acq:'Exp 1 Acquisition and Extinction',intensity:'Exp 2 Investigating Pavlovian Conditioning',
+  cta:'Exp 3 Conditioned Taste Aversion',cer:'Exp 4 Conditioned Emotional Response',
+  blocking:'Exp 5 The Blocking Effect',preexp:'Exp 6 Preexposure and Learned Irrelevance'};
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');
+  return {day:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),
+    full:d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())};}
+const csvq=v=>{v=(v===null||v===undefined)?'':String(v);
+  return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+function exportCsv(){
+  const d=E.last;if(!d){say('Finish the experiment first.','bad');return;}
+  let rows=[];
+  if(d.type==='acq'){rows.push(['subject','trial','phase','apparatus_drops','observer_count']);
+    d.flat.forEach(r=>rows.push([spec().name+' '+r.subject,r.trial,r.phase,r.actual,r.student]));}
+  else if(d.type==='intensity'){
+    const ivName={cs:'CS intensity',us:'US intensity',temporal:'CS-US interval'}[d.kind]||d.kind;
+    rows.push(['group','independent_variable','iv_value','iv_unit','subject','final_trial_drops','hypothesis']);
+    d.A.forEach((v,i)=>rows.push(['A',ivName,d.aVal,d.unit.trim(),i+1,v.toFixed(2),d.pred]));
+    d.B.forEach((v,i)=>rows.push(['B',ivName,d.bVal,d.unit.trim(),i+1,v.toFixed(2),d.pred]));}
+  else if(d.type==='cer'){rows.push(['group','iv_value','silent_A','buzzer_B','suppression_ratio','formula','observer_A','observer_B','observer_SR']);
+    d.A.forEach((r,i)=>rows.push(['A',d.aVal,r.A,r.B,r.SR.toFixed(3),d.formula,
+      i===0&&d.observer.A?d.observer.A.A:'',i===0&&d.observer.A?d.observer.A.B:'',i===0&&d.observer.A?d.observer.A.SR:'']));
+    d.B.forEach((r,i)=>rows.push(['B',d.bVal,r.A,r.B,r.SR.toFixed(3),d.formula,
+      i===0&&d.observer.B?d.observer.B.A:'',i===0&&d.observer.B?d.observer.B.B:'',i===0&&d.observer.B?d.observer.B.SR:'']));}
+  else if(d.type==='cta'){rows.push(['group','condition','cs','us','saccharin_pct','licl_mg_kg','shock_mA','buzzer_dB',
+      'cs_us_interval_min','subject','tube_reading_ml','consumption_ml','apparatus_ml','reading_method','hypothesis']);
+    d.stats.forEach((gp,i)=>{const G=d.groups[i],reads=(d.studentReadings&&d.studentReadings[i])||[];
+      gp.vals.forEach((v,k)=>{const r=reads[k]||{};
+        rows.push([i+1,hi2(G.label),G.cs==='sac'?'saccharin':'buzzer',
+        G.us==='ill'?'lithium chloride':G.us==='shock'?'shock':'none',
+        G.cs==='sac'?G.conc.toFixed(1):'',G.us==='ill'?G.dose:'',G.us==='shock'?G.mA.toFixed(2):'',
+        G.cs==='buzz'?G.buzz:'',
+        G.us==='none'?'':G.interval,k+1,
+        r.reading!==undefined?r.reading.toFixed(1):'',
+        r.consumption!==undefined?r.consumption.toFixed(1):v.toFixed(1),
+        v.toFixed(1),r.auto?'apparatus (auto)':'hand-read',d.pred]);});});}
+  else if(d.type==='preexp'){rows.push(['group','effect','phase1_trials','phase1_shock_mA','phase2_trials','phase2_shock_mA','subject','silent_A','tone_B','suppression_ratio','formula','hypothesis']);
+    const p=d.params;
+    d.ctrl.forEach((r,i)=>rows.push(['control',d.effectName,0,'',p.p2,p.s2.toFixed(1),i+1,r.A,r.B,r.SR.toFixed(3),d.formula,d.pred]));
+    d.exp.forEach((r,i)=>rows.push(['experimental',d.effectName,p.p1,d.effect==='cs'?'':p.s1.toFixed(1),p.p2,p.s2.toFixed(1),i+1,r.A,r.B,r.SR.toFixed(3),d.formula,d.pred]));}
+  else{rows.push(['group','subject','tone_A','tone_B','tone_SR','light_A','light_B','light_SR','formula','question','exp_value']);
+    d.std.forEach((r,i)=>rows.push(['standard',i+1,r.tone.A,r.tone.B,r.tone.SR.toFixed(3),r.light.A,r.light.B,r.light.SR.toFixed(3),d.formula,d.question,'']));
+    d.exp.forEach((r,i)=>rows.push(['experimental',i+1,r.tone.A,r.tone.B,r.tone.SR.toFixed(3),r.light.A,r.light.B,r.light.SR.toFixed(3),d.formula,d.question,d.expVal]));}
+  /* Stamp every row with the experiment and run time so a file sitting in a
+     downloads folder still says what it is and where it came from. */
+  const ts=stamp(),label=EXPNAME[d.type]||d.type,sp=spec().name;
+  rows[0]=['experiment','species','run_datetime'].concat(rows[0]);
+  for(let i=1;i<rows.length;i++)rows[i]=[label,sp,ts.full].concat(rows[i]);
+  showModal('Data (CSV)',rows.map(r=>r.map(csvq).join(',')).join('\n'),
+    'elicit_'+d.type+'_'+ts.day+'.csv','text/csv');}
+function exportJson(){if(!E.last){say('Finish the experiment first.','bad');return;}
+  const ts=stamp();
+  const wrapped={experiment:EXPNAME[E.last.type]||E.last.type,
+    species:spec().name,
+    run_datetime:ts.full,data:E.last};
+  showModal('Run (JSON)',JSON.stringify(wrapped,null,2),'elicit_'+E.last.type+'_'+ts.day+'.json','application/json');}
+
+/* ---------- setup ---------- */
+function setExp(e){
+  E.exp=e;E.last=null;E.trial=null;E.sess=null;E.cerX=null;E.blk=null;E.int=null;E.cta=null;E.px=null;E.drops=[];csOffSound();
+  disarmReset();
+  E.flash.us=0;E.flash.shock=0;E.flash.press=0;
+  ROOT.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.exp===e));
+  $('protoTitle').textContent=PROTO[e].t;$('protoBody').innerHTML=PROTO[e].b;
+  buildControls();clearChart();$('tableWrap').innerHTML='';cue('');
+  $('tTrial').innerHTML='Trial <b>&mdash;</b>';$('tSubj').innerHTML='Subject <b>&mdash;</b>';setPhase('ready');
+  $('csPill').textContent='CS off';$('csPill').classList.remove('on');
+  $('sceneHint').textContent=(e==='acq'||e==='intensity')
+    ?'The bar at the bottom is the trial timeline. The purple band is the metronome, the green mark is when food arrives.'
+    :e==='cta'?'The graduated drinking tube holds 15.0 ml at the start of the test. The bar at the bottom is the trial timeline in simulated minutes.'
+    :e==='cer'?'The chamber with the buzzer, the lever, and the grid floor.'
+    :e==='preexp'?'The chamber with the tone speaker, the lever, and the grid floor. There is no light in this experiment.'
+    :'The chamber with the tone speaker, the light, the lever, and the grid floor.';
+  if(e==='intensity'){resetIntensity();return;}
+  if(e==='cer'){resetCer();return;}
+  if(e==='blocking'){resetBlk();return;}
+  if(e==='cta'){resetCta();return;}
+  if(e==='preexp'){resetPx();return;}
+  setSteps(0);setDots(P.acq.subj,0);buildTask();
+  say('Set your parameters, then start the session. Trials run one at a time, only when you press the button.','');
+}
+$('tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setExp(t.dataset.exp);});
+$('protoToggle').onclick=()=>{const hid=$('protoCard').classList.toggle('collapsed');
+  $('protoToggle').textContent=hid?'Show':'Hide';$('protoToggle').setAttribute('aria-expanded',String(!hid));};
+$('eCsv').onclick=exportCsv;$('eJson').onclick=exportJson;
+$('modalX').onclick=()=>$('modal').classList.remove('show');
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('show');};
+document.addEventListener('keydown',e=>{if(ROOT.offsetParent===null||e.repeat)return;
+  const t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA'))return;
+  if(e.code!=='Space')return;e.preventDefault();
+  if(E.exp==='acq')tallyDrop();
+  else if(E.exp==='cer'&&E.cerX&&E.cerX.obs&&!E.cerX.obs.done)tallyPress(E.cerX.obs.phase==='silent'?'A':'B');
+  else if(E.exp==='blocking'&&E.blk&&E.blk.test&&!E.blk.test.done)blkTallyPress(E.blk.test.phase==='silent'?'A':'B');
+  else if(E.exp==='preexp'&&E.px&&E.px.test&&!E.px.test.done)pxTallyPress(E.px.test.phase==='silent'?'A':'B');});
+setExp('acq');requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
